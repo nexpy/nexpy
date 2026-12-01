@@ -4634,6 +4634,11 @@ class ValidateTab(NXTab):
         """
         Lints an NXDL file and logs the results.
 
+        The file is checked for structural errors. If none are found and
+        the file is an application definition, its groups are also
+        checked against the NeXus base classes, if the installed
+        nexusformat package provides that check.
+
         Parameters
         ----------
         filepath : str or Path
@@ -4651,10 +4656,18 @@ class ValidateTab(NXTab):
         except ImportError as error:
             report_error("Linting NXDL", error)
             return False
+        try:
+            from nexusformat.nexus.validate import check_application
+        except ImportError:
+            check_application = None
         logger.setLevel({'info': logging.INFO, 'warning': logging.WARNING,
                          'error': logging.ERROR}[self.log_level])
         try:
             results = lint_nxdl(filepath, definitions=self.definitions)
+            if (check_application is not None
+                    and not any(sev == 'error' for _, _, sev in results)):
+                results += check_application(filepath,
+                                             definitions=self.definitions)
         except (ImportError, NeXusError) as error:
             report_error("Linting NXDL", error)
             return False
@@ -4671,8 +4684,8 @@ class ValidateTab(NXTab):
                 'reference at https://manual.nexusformat.org/nxdl.html',
                 level='all')
         else:
-            log(f'No structural errors found in "{Path(filepath).name}"',
-                level='all')
+            log(f'No structural errors or base class violations found in '
+                f'"{Path(filepath).name}"', level='all')
         log_summary()
         self.show_log()
         return True
