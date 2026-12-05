@@ -150,7 +150,7 @@ Consult the [NeXpy documentation](http://nexpy.github.io/nexpy) for details
 of both the Python command-line API and how to use the NeXpy GUI. If you have 
 any general questions concerning the use of NeXpy, please address 
 them to the 
-[NeXus Mailing List](http://download.nexusformat.org/doc/html/mailinglist.html). 
+[NeXus Mailing List](https://manual.nexusformat.org/mailinglist.html). 
 If you discover any bugs, please submit a 
 [Github issue](https://github.com/nexpy/nexpy/issues), preferably with relevant 
 tracebacks.
