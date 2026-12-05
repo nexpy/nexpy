@@ -1204,6 +1204,14 @@ appropriate for modeling quasielastic neutron scattering.
 A 'Compose Model' button allows the algebraic expression combining the
 currently added models to be edited.
 
+The expression can also contain the function ``convolve(model,
+kernel)``, which convolves a model with another model, such as a
+Gaussian or Lorentzian representing the instrumental resolution. For
+example, ``convolve(Lorentzian_1 + Linear_2, Gaussian_3)`` convolves the
+sum of the first two models with the third. The 'amplitude' and 'center'
+parameters are fixed automatically at 1 and 0 whenever a model is used
+as a kernel, and only the parameters defining its shape are meaningful.
+
 It is also possible to combine a subset of models when plotting the
 fitted models, by selecting 'Composite Model' before clicking 'Plot
 Model'. This allows, for example, several functions representing a

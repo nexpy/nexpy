@@ -5,7 +5,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Python Graphical User Interface &#8212; NeXpy 2.1.0 documentation</title>
+    <title>Python Graphical User Interface &#8212; NeXpy 2.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css" />
     <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
@@ -33,7 +33,7 @@
         <li class="right" >
           <a href="pythonshell.html" title="Python Interface to NeXus"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">NeXpy 2.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">NeXpy 2.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Python Graphical User Interface</a></li> 
       </ul>
     </div>  
@@ -1214,6 +1214,13 @@ using the ‘multiply’ operator, it will apply a detailed balance factor
 appropriate for modeling quasielastic neutron scattering.</p>
 <p>A ‘Compose Model’ button allows the algebraic expression combining the
 currently added models to be edited.</p>
+<p>The expression can also contain the function <code class="docutils literal notranslate"><span class="pre">convolve(model,</span>
+<span class="pre">kernel)</span></code>, which convolves a model with another model, such as a
+Gaussian or Lorentzian representing the instrumental resolution. For
+example, <code class="docutils literal notranslate"><span class="pre">convolve(Lorentzian_1</span> <span class="pre">+</span> <span class="pre">Linear_2,</span> <span class="pre">Gaussian_3)</span></code> convolves the
+sum of the first two models with the third. The ‘amplitude’ and ‘center’
+parameters are fixed automatically at 1 and 0 whenever a model is used
+as a kernel, and only the parameters defining its shape are meaningful.</p>
 <p>It is also possible to combine a subset of models when plotting the
 fitted models, by selecting ‘Composite Model’ before clicking ‘Plot
 Model’. This allows, for example, several functions representing a
@@ -1685,7 +1692,7 @@ analysis, and finally the functions themselves:</p>
         <li class="right" >
           <a href="pythonshell.html" title="Python Interface to NeXus"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">NeXpy 2.1.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">NeXpy 2.2.0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Python Graphical User Interface</a></li> 
       </ul>
     </div>
