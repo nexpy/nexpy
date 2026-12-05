@@ -2608,7 +2608,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def _open_nexus_online_help(self):
         """Open the Nexus base classes in a web browser."""
-        url = "http://download.nexusformat.org/doc/html/classes/base_classes/"
+        url = "https://manual.nexusformat.org/classes/base_classes/"
         webbrowser.open(url, new=1, autoraise=True)
 
     def _open_nexpy_release_notes(self):

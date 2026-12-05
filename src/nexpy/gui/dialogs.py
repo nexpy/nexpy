@@ -4435,6 +4435,7 @@ class ValidateTab(NXTab):
         super().__init__(label, parent=parent)
 
         self.node = node
+        self.lint_checked = False
 
         from nexusformat.nexus.utils import get_definitions
         self.definitions = get_definitions(nxgetconfig('definitions'))
@@ -4625,14 +4626,21 @@ class ValidateTab(NXTab):
         """
         Lints the NXDL file of the application definition. Calls
         self.show_log() to show the results and then sets all the
-        action buttons to False.
+        action buttons to False. The lint is repeated if the log level
+        is changed.
         """
         if self.application is not None and self.lint(self.application):
             self.set_checked(None)
+            self.lint_checked = True
 
     def lint(self, filepath):
         """
         Lints an NXDL file and logs the results.
+
+        The file is checked for structural errors. If none are found and
+        the file is an application definition, its groups are also
+        checked against the NeXus base classes, if the installed
+        nexusformat package provides that check.
 
         Parameters
         ----------
@@ -4651,10 +4659,18 @@ class ValidateTab(NXTab):
         except ImportError as error:
             report_error("Linting NXDL", error)
             return False
+        try:
+            from nexusformat.nexus.validate import check_application
+        except ImportError:
+            check_application = None
         logger.setLevel({'info': logging.INFO, 'warning': logging.WARNING,
                          'error': logging.ERROR}[self.log_level])
         try:
             results = lint_nxdl(filepath, definitions=self.definitions)
+            if (check_application is not None
+                    and not any(sev == 'error' for _, _, sev in results)):
+                results += check_application(filepath,
+                                             definitions=self.definitions)
         except (ImportError, NeXusError) as error:
             report_error("Linting NXDL", error)
             return False
@@ -4671,8 +4687,8 @@ class ValidateTab(NXTab):
                 'reference at https://manual.nexusformat.org/nxdl.html',
                 level='all')
         else:
-            log(f'No structural errors found in "{Path(filepath).name}"',
-                level='all')
+            log(f'No structural errors or base class violations found in '
+                f'"{Path(filepath).name}"', level='all')
         log_summary()
         self.show_log()
         return True
@@ -4692,7 +4708,13 @@ class ValidateTab(NXTab):
         self.pushbutton['Lint'].setEnabled(enabled)
 
     def set_checked(self, action):
-        """Checks the named action button and unchecks the others."""
+        """
+        Checks the named action button and unchecks the others.
+
+        This also clears the flag that records that the application
+        definition was the last item linted.
+        """
+        self.lint_checked = False
         for button in self.action_names:
             self.pushbutton[button].setChecked(button == action)
 
@@ -4706,6 +4728,8 @@ class ValidateTab(NXTab):
             self.inspect()
         elif self.pushbutton['Lint Base Class'].isChecked():
             self.lint_base_class()
+        elif self.lint_checked:
+            self.lint_application()
 
     def select_level(self):
         """
