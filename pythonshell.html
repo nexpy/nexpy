@@ -1,24 +1,23 @@
-
 <!DOCTYPE html>
 
-<html>
+<html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <title>Python Interface to NeXus &#8212; NeXpy 2.2.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css" />
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/doctools.js"></script>
-    <link rel="shortcut icon" href="_static/favicon.ico"/>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=34905f61" />
+    <script src="_static/documentation_options.js?v=b21de401"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Python Graphical User Interface" href="pythongui.html" />
     <link rel="prev" title="Installation" href="includeme.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -43,15 +42,15 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <div class="section" id="python-interface-to-nexus">
-<h1>Python Interface to NeXus<a class="headerlink" href="#python-interface-to-nexus" title="Permalink to this headline">¶</a></h1>
+  <section id="python-interface-to-nexus">
+<h1>Python Interface to NeXus<a class="headerlink" href="#python-interface-to-nexus" title="Link to this heading">¶</a></h1>
 <p>The Python interface to NeXus is provided by the <a class="reference external" href="https://github.com/nexpy/nexusformat">nexusformat</a> package, which is distributed
 separately from NeXpy.</p>
 <p>The Python API can be used within a standard Python or IPython shell:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">%</span> <span class="n">python</span>
-<span class="n">Python</span> <span class="mf">3.13</span><span class="o">.</span><span class="mi">5</span> <span class="o">|</span> <span class="n">packaged</span> <span class="n">by</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span> <span class="o">|</span> <span class="p">(</span><span class="n">main</span><span class="p">,</span> <span class="n">Jun</span> <span class="mi">16</span> <span class="mi">2025</span><span class="p">,</span> <span class="mi">08</span><span class="p">:</span><span class="mi">23</span><span class="p">:</span><span class="mi">50</span><span class="p">)</span> <span class="p">[</span><span class="n">Clang</span> <span class="mf">18.1</span><span class="o">.</span><span class="mi">8</span> <span class="p">]</span> <span class="n">on</span> <span class="n">darwin</span>
-<span class="n">Type</span> <span class="s2">&quot;help&quot;</span><span class="p">,</span> <span class="s2">&quot;copyright&quot;</span><span class="p">,</span> <span class="s2">&quot;credits&quot;</span> <span class="ow">or</span> <span class="s2">&quot;license&quot;</span> <span class="k">for</span> <span class="n">more</span> <span class="n">information</span><span class="o">.</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span> <span class="nn">nexusformat.nexus</span> <span class="kn">import</span> <span class="o">*</span>
+<span class="n">Python</span> <span class="mf">3.13.5</span> <span class="o">|</span> <span class="n">packaged</span> <span class="n">by</span> <span class="n">conda</span><span class="o">-</span><span class="n">forge</span> <span class="o">|</span> <span class="p">(</span><span class="n">main</span><span class="p">,</span> <span class="n">Jun</span> <span class="mi">16</span> <span class="mi">2025</span><span class="p">,</span> <span class="mi">08</span><span class="p">:</span><span class="mi">23</span><span class="p">:</span><span class="mi">50</span><span class="p">)</span> <span class="p">[</span><span class="n">Clang</span> <span class="mf">18.1.8</span> <span class="p">]</span> <span class="n">on</span> <span class="n">darwin</span>
+<span class="n">Type</span> <span class="s2">"help"</span><span class="p">,</span> <span class="s2">"copyright"</span><span class="p">,</span> <span class="s2">"credits"</span> <span class="ow">or</span> <span class="s2">"license"</span> <span class="k">for</span> <span class="n">more</span> <span class="n">information</span><span class="o">.</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">nexusformat.nexus</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -66,55 +65,55 @@ all the imported functions and variables start with ‘nx’ or
 provides a tutorial for the Python API. It can be run in
 <a class="reference external" href="https://colab.research.google.com/github/nexpy/nexusformat/blob/master/src/nexusformat/notebooks/nexusformat.ipynb">Google Colaboratory</a>.</p>
 </div>
-<div class="section" id="loading-nexus-data">
-<h2>Loading NeXus Data<a class="headerlink" href="#loading-nexus-data" title="Permalink to this headline">¶</a></h2>
+<section id="loading-nexus-data">
+<h2>Loading NeXus Data<a class="headerlink" href="#loading-nexus-data" title="Link to this heading">¶</a></h2>
 <p>The entire tree structure of a NeXus file can be loaded by a single command:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="o">=</span><span class="n">nxload</span><span class="p">(</span><span class="s1">&#39;data/GUP-75927-22-1/cno/bg_1/cno_30K.nxs&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="o">=</span><span class="n">nxload</span><span class="p">(</span><span class="s1">'data/GUP-75927-22-1/cno/bg_1/cno_30K.nxs'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The assigned variable now contains the entire tree structure of the
 file, which can be displayed by printing the ‘tree’ property:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">root:NXroot</span>
-<span class="go"> @HDF5_Version = &#39;1.10.6&#39;</span>
-<span class="go"> @default = &#39;f1&#39;</span>
-<span class="go"> @file_name = &#39;/net/s6iddata/export/s6buf1/GUP-75927-22-1/cno...&#39;</span>
-<span class="go"> @file_time = &#39;2022-03-18T19:30:16.169496&#39;</span>
-<span class="go"> @h5py_version = &#39;3.3.0&#39;</span>
-<span class="go"> @nexusformat_version = &#39;0.7.5.dev10+gf0406c7&#39;</span>
+<span class="go"> @HDF5_Version = '1.10.6'</span>
+<span class="go"> @default = 'f1'</span>
+<span class="go"> @file_name = '/net/s6iddata/export/s6buf1/GUP-75927-22-1/cno...'</span>
+<span class="go"> @file_time = '2022-03-18T19:30:16.169496'</span>
+<span class="go"> @h5py_version = '3.3.0'</span>
+<span class="go"> @nexusformat_version = '0.7.5.dev10+gf0406c7'</span>
 <span class="go"> entry:NXentry</span>
 <span class="go"> entry:NXentry</span>
-<span class="go">   @default = &#39;nxmasked_combine&#39;</span>
+<span class="go">   @default = 'nxmasked_combine'</span>
 <span class="go">   instrument:NXinstrument</span>
 <span class="go">     detector:NXdetector</span>
-<span class="go">       description = &#39;Pilatus CdTe 2M&#39;</span>
+<span class="go">       description = 'Pilatus CdTe 2M'</span>
 <span class="go">       distance = 680.0</span>
-<span class="go">         @units = &#39;mm&#39;</span>
+<span class="go">         @units = 'mm'</span>
 <span class="go">       frame_time = 0.1</span>
-<span class="go">         @units = &#39;second&#39;</span>
+<span class="go">         @units = 'second'</span>
 <span class="go">       pitch = 0.0</span>
-<span class="go">         @units = &#39;degree&#39;</span>
+<span class="go">         @units = 'degree'</span>
 <span class="go">       pixel_mask = int8(1679x1475)</span>
 <span class="go">       pixel_size = 0.17200000000000001</span>
-<span class="go">         @units = &#39;mm&#39;</span>
+<span class="go">         @units = 'mm'</span>
 <span class="go">       roll = 0.0</span>
-<span class="go">         @units = &#39;degree&#39;</span>
+<span class="go">         @units = 'degree'</span>
 <span class="go">       shape = [1679 1475]</span>
 <span class="go">       yaw = 0.0</span>
-<span class="go">         @units = &#39;degree&#39;</span>
+<span class="go">         @units = 'degree'</span>
 <span class="go">     monochromator:NXmonochromator</span>
 <span class="go">       energy = 86.72528557354696</span>
-<span class="go">         @units = &#39;keV&#39;</span>
+<span class="go">         @units = 'keV'</span>
 <span class="go">       wavelength = 0.1429619938135147</span>
-<span class="go">         @units = &#39;angstrom&#39;</span>
+<span class="go">         @units = 'angstrom'</span>
 <span class="go">   nxcombine:NXprocess</span>
-<span class="go">     @default = &#39;transform&#39;</span>
-<span class="go">     date = &#39;2022-03-22T16:22:12.851076&#39;</span>
+<span class="go">     @default = 'transform'</span>
+<span class="go">     date = '2022-03-22T16:22:12.851076'</span>
 <span class="go"> ...</span>
 </pre></div>
 </div>
 <p>Individual data items are immediately accessible from the command-line:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/instrument/detector/distance&#39;</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/instrument/detector/distance'</span><span class="p">])</span>
 <span class="go">680.0</span>
 </pre></div>
 </div>
@@ -133,12 +132,12 @@ other configuration variables are described later.</p>
 <p>There is a second optional argument to the load module that defines the
 access mode for the existing data. For example, the following opens the
 file in read/write mode:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="o">=</span><span class="n">nxload</span><span class="p">(</span><span class="s1">&#39;chopper.nxs&#39;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;rw&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="o">=</span><span class="n">nxload</span><span class="p">(</span><span class="s1">'chopper.nxs'</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'rw'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The default mode is ‘r’, <em>i.e.</em>, readonly access. The <cite>nxload</cite> function
 will accept any mode values allowed when opening h5py files, such as
-‘r+’, ‘w’, ‘w-‘, and ‘a’ (see the <a class="reference external" href="http://docs.h5py.org/en/stable/high/file.html">h5py documentation</a> for more details),
+‘r+’, ‘w’, ‘w-’, and ‘a’ (see the <a class="reference external" href="http://docs.h5py.org/en/stable/high/file.html">h5py documentation</a> for more details),
 but once open, the mode values are stored as ‘r’ or ‘rw’.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -153,10 +152,10 @@ necessary, a backup of the file can be made using the
 <p><a class="reference internal" href="treeapi.html#nexusformat.nexus.tree.NXroot.backup" title="nexusformat.nexus.tree.NXroot.backup"><code class="xref py py-mod docutils literal notranslate"><span class="pre">nexusformat.nexus.tree.NXroot.backup</span></code></a></p>
 </div>
 <p>A context manager can be used to allow multiple read/write operations to be performed on the file before it is closed. Otherwise, the file is automatically opened and closed for each operation.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">nxopen</span><span class="p">(</span><span class="s1">&#39;nexus_file.nxs&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">root</span><span class="p">:</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXentry</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXsample</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample/temperature&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;K&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">nxopen</span><span class="p">(</span><span class="s1">'nexus_file.nxs'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">root</span><span class="p">:</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXentry</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXsample</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample/temperature'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'K'</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition seealso">
@@ -164,34 +163,34 @@ necessary, a backup of the file can be made using the
 <p><code class="docutils literal notranslate"><span class="pre">nxopen</span></code> is an alias for <code class="docutils literal notranslate"><span class="pre">nxload</span></code>. See <a class="reference internal" href="#multiple-operations">Multiple
 Operations</a> for more details.</p>
 </div>
-</div>
-<div class="section" id="creating-nexus-data">
-<h2>Creating NeXus Data<a class="headerlink" href="#creating-nexus-data" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="creating-nexus-data">
+<h2>Creating NeXus Data<a class="headerlink" href="#creating-nexus-data" title="Link to this heading">¶</a></h2>
 <p>It is just as easy to create new NeXus data sets from scratch using
 NumPy arrays. The following example shows the creation of a simple
 function, which is then saved to a file:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">=</span><span class="n">y</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span><span class="mi">101</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span><span class="n">Y</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">z</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">=</span><span class="n">NXdata</span><span class="p">(</span><span class="n">z</span><span class="p">,[</span><span class="n">y</span><span class="p">,</span><span class="n">x</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">&#39;function.nxs&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">'function.nxs'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This file can then be loaded again:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">b</span><span class="o">=</span><span class="n">nxload</span><span class="p">(</span><span class="s1">&#39;function.nxs&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">b</span><span class="o">=</span><span class="n">nxload</span><span class="p">(</span><span class="s1">'function.nxs'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">root:NXroot</span>
-<span class="go"> @HDF5_Version = &#39;1.14.6&#39;</span>
-<span class="go"> @creator = &#39;nexusformat&#39;</span>
-<span class="go"> @creator_version = &#39;2.0.0&#39;</span>
-<span class="go"> @file_name = &#39;/home/user/function.nxs&#39;</span>
-<span class="go"> @file_time = &#39;2025-09-08T10:51:44.001605&#39;</span>
-<span class="go"> @h5py_version = &#39;3.13.0&#39;</span>
+<span class="go"> @HDF5_Version = '1.14.6'</span>
+<span class="go"> @creator = 'nexusformat'</span>
+<span class="go"> @creator_version = '2.0.0'</span>
+<span class="go"> @file_name = '/home/user/function.nxs'</span>
+<span class="go"> @file_time = '2025-09-08T10:51:44.001605'</span>
+<span class="go"> @h5py_version = '3.13.0'</span>
 <span class="go"> entry:NXentry</span>
 <span class="go">   data:NXdata</span>
-<span class="go">     @axes = [&#39;axis1&#39;, &#39;axis2&#39;]</span>
-<span class="go">     @signal = &#39;signal&#39;</span>
+<span class="go">     @axes = ['axis1', 'axis2']</span>
+<span class="go">     @signal = 'signal'</span>
 <span class="go">     axis1 = float64(101)</span>
 <span class="go">     axis2 = float64(101)</span>
 <span class="go">     signal = float64(101x101)</span>
@@ -203,15 +202,15 @@ function, which is then saved to a file:</p>
 an NXentry group, in order to produce a standard-compliant
 file. See <a class="reference internal" href="#saving-nexus-data">Saving NeXus Data</a> for more details.</p>
 </div>
-</div>
-<div class="section" id="nexus-objects">
-<h2>NeXus Objects<a class="headerlink" href="#nexus-objects" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="nexus-objects">
+<h2>NeXus Objects<a class="headerlink" href="#nexus-objects" title="Link to this heading">¶</a></h2>
 <p>NeXus data are stored in a hierarchical tree structure, much like a
 computer file system. NeXus data structures consist of groups, with base
 class NXgroup, which can contain fields, with base class NXfield, and/or
 other groups.</p>
-<div class="section" id="nexus-fields">
-<h3>NeXus Fields<a class="headerlink" href="#nexus-fields" title="Permalink to this headline">¶</a></h3>
+<section id="nexus-fields">
+<h3>NeXus Fields<a class="headerlink" href="#nexus-fields" title="Link to this heading">¶</a></h3>
 <p>NeXus data values are stored in NeXus objects of class ‘NXfield’. The
 NXfield class wraps standard NumPy arrays, scalars, and Python strings
 so that additional metadata (or attributes) and methods can be
@@ -219,7 +218,7 @@ associated with them.</p>
 <p>There are three ways to create an NXfield.</p>
 <ol class="arabic">
 <li><p>Direct assignment:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span><span class="mi">101</span><span class="p">),</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;degree&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span><span class="mi">101</span><span class="p">),</span> <span class="n">units</span><span class="o">=</span><span class="s1">'degree'</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
@@ -231,7 +230,7 @@ arguments can be used to define NXfield <a class="reference internal" href="#att
 </div></blockquote>
 <ol class="arabic" start="2">
 <li><p>Dictionary assignment to the NeXus group:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample/temperature&#39;</span><span class="p">]</span><span class="o">=</span><span class="mf">40.0</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample/temperature'</span><span class="p">]</span><span class="o">=</span><span class="mf">40.0</span>
 </pre></div>
 </div>
 </li>
@@ -259,7 +258,7 @@ are much faster to type in interactive sessions.</p>
 possible to use tab completion to check for possible name
 clashes with NXfield methods. Autocompletion can be added as
 an extension to IPython sessions as well:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">nexusformat.nexus.completer</span> <span class="kn">import</span> <span class="n">load_ipython_extension</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">nexusformat.nexus.completer</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_ipython_extension</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">load_ipython_extension</span><span class="p">(</span><span class="n">get_ipython</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -271,13 +270,13 @@ compatible) datatypes. For example, a float64 array can be converted to
 float32 on assignment:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span><span class="mi">101</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">.</span><span class="n">dtype</span>
-<span class="go">dtype(&#39;float64&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;float32&#39;</span><span class="p">)</span>
+<span class="go">dtype('float64')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'float32'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">dtype</span>
-<span class="go">dtype(&#39;float32&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="s1">&#39;Some Text&#39;</span><span class="p">)</span>
+<span class="go">dtype('float32')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="s1">'Some Text'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">b</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span>
-<span class="go">(dtype(&#39;O&#39;), ())</span>
+<span class="go">(dtype('O'), ())</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -299,12 +298,12 @@ fixed length strings, specify a dtype of kind ‘S’, <em>e.g.</em>,
 <p>If you wish to store an array of strings containing Unicode
 characters as fixed-length strings, convert them to byte
 strings first using UTF-8 encoding, <em>e.g.</em>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">text_array</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">,</span> <span class="s1">&#39;é&#39;</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">=</span><span class="n">NXfield</span><span class="p">([</span><span class="n">t</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf8&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">text_array</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;S&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">text_array</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">,</span> <span class="s1">'d'</span><span class="p">,</span> <span class="s1">'é'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">=</span><span class="n">NXfield</span><span class="p">([</span><span class="n">t</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf8'</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">text_array</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'S'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span>
-<span class="go">NXfield([&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;, &#39;é&#39;])</span>
+<span class="go">NXfield(['a', 'b', 'c', 'd', 'é'])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">dtype</span>
-<span class="go">dtype(&#39;S2&#39;)</span>
+<span class="go">dtype('S2')</span>
 </pre></div>
 </div>
 </div>
@@ -318,16 +317,16 @@ is too large to be stored in memory and has to be written as slabs:</p>
 </pre></div>
 </div>
 <p>More details of handling large arrays are given below.</p>
-<div class="section" id="nexus-attributes">
-<span id="attributes"></span><h4>NeXus attributes<a class="headerlink" href="#nexus-attributes" title="Permalink to this headline">¶</a></h4>
+<section id="nexus-attributes">
+<span id="attributes"></span><h4>NeXus attributes<a class="headerlink" href="#nexus-attributes" title="Link to this heading">¶</a></h4>
 <p>The NeXus standard allows additional attributes to be attached to
 NXfields to contain metadata</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample/temperature&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="o">=</span><span class="s1">&#39;K&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample/temperature'</span><span class="p">]</span><span class="o">.</span><span class="n">units</span><span class="o">=</span><span class="s1">'K'</span>
 </pre></div>
 </div>
 <p>These have a class of NXattr. They can be defined using the ‘attrs’
 dictionary if necessary to avoid name clashes:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample/temperature&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;units&#39;</span><span class="p">]</span><span class="o">=</span><span class="s1">&#39;K&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample/temperature'</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">'units'</span><span class="p">]</span><span class="o">=</span><span class="s1">'K'</span>
 </pre></div>
 </div>
 <p>Other common attributes include the ‘signal’ and ‘axes’ attributes used
@@ -339,15 +338,15 @@ NXdata group.</p>
 and set units.</p>
 </div>
 <p>When a NeXus tree is printed, the attributes are prefixed by ‘&#64;’:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample'</span><span class="p">]</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">sample:NXsample</span>
 <span class="go">  temperature = 40.0</span>
-<span class="go">    @units = &#39;K&#39;</span>
+<span class="go">    @units = 'K'</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="masked-arrays">
-<h4>Masked Arrays<a class="headerlink" href="#masked-arrays" title="Permalink to this headline">¶</a></h4>
+</section>
+<section id="masked-arrays">
+<h4>Masked Arrays<a class="headerlink" href="#masked-arrays" title="Link to this heading">¶</a></h4>
 <p>NumPy has the ability to store arrays with masks to remove missing or
 invalid data from computations of, <em>e.g.</em>, averages or maxima. Since
 Matplotlib is able to handle masked arrays and removes masked data from
@@ -355,7 +354,7 @@ plots, this is a convenient way of preventing bad data from
 contaminating statistical analyses, while preserving all the data
 values, good and bad, <em>i.e.</em>, masks can be turned on and off.</p>
 <p>NeXpy uses the same syntax as NumPy for masking and unmasking data.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">z</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;z&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">z</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s1">'z'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">z</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">z</span>
 <span class="go">NXfield(masked_array(data=[1, 2, 3, --, --, 6],</span>
@@ -386,7 +385,7 @@ the masked NXfield.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">NXlog</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">log:NXlog</span>
 <span class="go">z = [1 2 3 4 -- 6]</span>
-<span class="go"> @mask = &#39;z_mask&#39;</span>
+<span class="go"> @mask = 'z_mask'</span>
 <span class="go">z_mask = [False False False False  True False]</span>
 </pre></div>
 </div>
@@ -399,13 +398,13 @@ modifications to the mask use the methods described above.</p>
 </div>
 <p>Masks can also be set using the Projection panel in the
 <a class="reference internal" href="pythongui.html"><span class="doc">Python Graphical User Interface</span></a>.</p>
-</div>
-<div class="section" id="large-arrays">
-<h4>Large Arrays<a class="headerlink" href="#large-arrays" title="Permalink to this headline">¶</a></h4>
+</section>
+<section id="large-arrays">
+<h4>Large Arrays<a class="headerlink" href="#large-arrays" title="Link to this heading">¶</a></h4>
 <p>If the size of an array is too large to be loaded into memory (see
 <a class="reference internal" href="#loading-nexus-data">Loading NeXus Data</a>), the NXfield can be created without any initial
 values, and then filled incrementally as slabs:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;data/z&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">'data/z'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
 <span class="go">        entry.data.z[i,:,:] = np.ones(shape=(1000,1000), dtype=np.float32)</span>
 <span class="go">            ...</span>
@@ -420,7 +419,7 @@ saved.</p>
 HDF5 attributes that specify how the data are stored.</p>
 <ul>
 <li><p>Compression:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">z</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="s1">&#39;lzf&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">z</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="s1">'lzf'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This specifies the compression filter used. For large arrays, the data
@@ -466,12 +465,12 @@ slab has been written, whether to a file or in core memory, using the
 <code class="docutils literal notranslate"><span class="pre">compression</span></code>, <code class="docutils literal notranslate"><span class="pre">chunks</span></code>, <code class="docutils literal notranslate"><span class="pre">maxshape</span></code> or <code class="docutils literal notranslate"><span class="pre">fillvalue</span></code> properties,
 <em>e.g.</em>,</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">z</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">z</span><span class="o">.</span><span class="n">compression</span> <span class="o">=</span> <span class="s1">&#39;lzf&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">z</span><span class="o">.</span><span class="n">compression</span> <span class="o">=</span> <span class="s1">'lzf'</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="virtual-fields">
-<h4>Virtual Fields<a class="headerlink" href="#virtual-fields" title="Permalink to this headline">¶</a></h4>
+</section>
+<section id="virtual-fields">
+<h4>Virtual Fields<a class="headerlink" href="#virtual-fields" title="Link to this heading">¶</a></h4>
 <p>Virtual fields contain data arrays assembled from entire arrays or slabs
 stored in multiple NeXus or HDF5 files. They are implemented as HDF5
 virtual datasets, which contain pointers to the files and the paths
@@ -490,24 +489,24 @@ name of the file that will hold the consolidated data (or a <code class="docutil
 NXroot object). A source on a different drive, which has no relative path, remains
 absolute.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">scan_data</span> <span class="o">=</span> <span class="n">nxconsolidate</span><span class="p">(</span><span class="n">scan_files</span><span class="p">,</span> <span class="n">data_path</span><span class="p">,</span> <span class="n">scan_path</span><span class="p">,</span>
-<span class="gp">&gt;&gt;&gt; </span>                          <span class="n">relative_to</span><span class="o">=</span><span class="s1">&#39;scan.nxs&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span>                          <span class="n">relative_to</span><span class="o">=</span><span class="s1">'scan.nxs'</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">scan_files</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;scan_</span><span class="si">{T}</span><span class="s1">K.nxs&#39;</span> <span class="k">for</span> <span class="n">T</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">50</span><span class="p">)]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">data_path</span> <span class="o">=</span> <span class="s1">&#39;/entry/data&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scan_path</span> <span class="o">=</span> <span class="s1">&#39;/entry/sample/temperature&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">nxopen</span><span class="p">(</span><span class="s1">&#39;scan.nxs&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">root</span><span class="p">:</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">scan_files</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'scan_</span><span class="si">{</span><span class="n">T</span><span class="si">}</span><span class="s1">K.nxs'</span> <span class="k">for</span> <span class="n">T</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">50</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data_path</span> <span class="o">=</span> <span class="s1">'/entry/data'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scan_path</span> <span class="o">=</span> <span class="s1">'/entry/sample/temperature'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">nxopen</span><span class="p">(</span><span class="s1">'scan.nxs'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">root</span><span class="p">:</span>
 <span class="gp">&gt;&gt;&gt; </span>    <span class="n">scan_data</span> <span class="o">=</span> <span class="n">nxconsolidate</span><span class="p">(</span><span class="n">scan_files</span><span class="p">,</span> <span class="n">data_path</span><span class="p">,</span> <span class="n">scan_path</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXentry</span><span class="p">(</span><span class="n">scan_data</span><span class="o">=</span><span class="n">scan_data</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/scan_data&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXentry</span><span class="p">(</span><span class="n">scan_data</span><span class="o">=</span><span class="n">scan_data</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/scan_data'</span><span class="p">]</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">scan_data:NXdata</span>
-<span class="go"> @axes = [&#39;temperature&#39;, &#39;Qk&#39;, &#39;Qh&#39;]</span>
-<span class="go"> @signal = &#39;data&#39;</span>
+<span class="go"> @axes = ['temperature', 'Qk', 'Qh']</span>
+<span class="go"> @signal = 'data'</span>
 <span class="go"> Qh = float64(1000)</span>
 <span class="go"> Qk = float64(1000)</span>
 <span class="go"> data = float64(6x1000x1000)</span>
 <span class="go"> temperature = float64(6)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/scan_data&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">nxsignal</span><span class="o">.</span><span class="vm">__class__</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/scan_data'</span><span class="p">]</span><span class="o">.</span><span class="n">nxsignal</span><span class="o">.</span><span class="vm">__class__</span>
 <span class="go">nexusformat.nexus.tree.NXvirtualfield</span>
 </pre></div>
 </div>
@@ -518,22 +517,22 @@ file, but it should be saved to disk before further access.
 Mapping data in virtual fields to the original files is
 both slow and memory intensive using the HDF5 core driver.</p>
 </div>
-</div>
-</div>
-<div class="section" id="nexus-groups">
-<h3>NeXus Groups<a class="headerlink" href="#nexus-groups" title="Permalink to this headline">¶</a></h3>
+</section>
+</section>
+<section id="nexus-groups">
+<h3>NeXus Groups<a class="headerlink" href="#nexus-groups" title="Link to this heading">¶</a></h3>
 <p>NeXus groups are defined as subclasses of the NXgroup class, with the
 class name defining the type of information they contain, <em>e.g.</em>, the
 NXsample class contains metadata that define the measured sample, such
 as its temperature or lattice parameters. The initialization parameters
 can be used to populate the group with other predefined NeXus objects,
 either groups or fields:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">temperature</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;K&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">temperature</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'K'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sample</span> <span class="o">=</span> <span class="n">NXsample</span><span class="p">(</span><span class="n">temperature</span><span class="o">=</span><span class="n">temperature</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">sample:NXsample</span>
 <span class="go">  temperature = 40.0</span>
-<span class="go">    @units = &#39;K&#39;</span>
+<span class="go">    @units = 'K'</span>
 </pre></div>
 </div>
 <p>In this example, it was necessary to use the keyword form to add the
@@ -541,18 +540,18 @@ NXfield ‘temperature’ since its name is otherwise undefined within the
 NXsample group. However, the name is set automatically if the NXfield is
 assigned to the group:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sample</span> <span class="o">=</span> <span class="n">NXsample</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">sample</span><span class="p">[</span><span class="s1">&#39;temperature&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;K&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sample</span><span class="p">[</span><span class="s1">'temperature'</span><span class="p">]</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'K'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">sample:NXsample</span>
 <span class="go">  temperature = 40.0</span>
-<span class="go">    @units = &#39;K&#39;</span>
+<span class="go">    @units = 'K'</span>
 </pre></div>
 </div>
 <p>The NeXus objects in a group (NXfields or NXgroups) can be accessed as
 dictionary items:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sample</span><span class="p">[</span><span class="s1">&#39;temperature&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">40.0</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sample</span><span class="p">[</span><span class="s1">'temperature'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">40.0</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sample</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
-<span class="go">dict_keys([&#39;temperature&#39;])</span>
+<span class="go">dict_keys(['temperature'])</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -579,15 +578,15 @@ in automatically creating nested groups:</p>
 <p>Existing NeXus objects can also be inserted directly into
 groups. See <a class="reference internal" href="treeapi.html#nexusformat.nexus.tree.NXgroup.insert" title="nexusformat.nexus.tree.NXgroup.insert"><code class="xref py py-mod docutils literal notranslate"><span class="pre">nexusformat.nexus.tree.NXgroup.insert</span></code></a></p>
 </div>
-<div class="section" id="nxdata-groups">
-<h4>NXdata Groups<a class="headerlink" href="#nxdata-groups" title="Permalink to this headline">¶</a></h4>
+<section id="nxdata-groups">
+<h4>NXdata Groups<a class="headerlink" href="#nxdata-groups" title="Link to this heading">¶</a></h4>
 <p>NXdata groups contain data ready to be plotted. That means that the
 group should consist of an NXfield containing the signal and one or more
 NXfields containing the axes. NeXus defines a method of associating axes
 with the appropriate dimension, but NeXpy provides a simple constructor
 that implements this method automatically. This was already demonstrated
 in the example above, reproduced here:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">=</span><span class="n">y</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span><span class="mi">101</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span><span class="n">Y</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">z</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
@@ -600,7 +599,7 @@ NXfields or NumPy arrays. In this example, the names of the arrays have
 not been defined within an NXfield so default names were assigned:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = [&#39;axis1&#39; &#39;axis2&#39;]</span>
+<span class="go">  @axes = ['axis1' 'axis2']</span>
 <span class="go">  @signal = signal</span>
 <span class="go">  axis1 = float64(101)</span>
 <span class="go">  axis2 = float64(101)</span>
@@ -626,13 +625,13 @@ y axes to be swapped.</p>
 </div>
 <p>Names can be assigned explicitly when creating the NXfield through the
 ‘name’ attribute:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">phi</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span><span class="mi">101</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;polar_angle&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;intensity&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">phi</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span><span class="mi">101</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'polar_angle'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">=</span><span class="n">NXdata</span><span class="p">(</span><span class="n">data</span><span class="p">,(</span><span class="n">phi</span><span class="p">,))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;polar_angle&#39;</span>
-<span class="go">  @signal = &#39;intensity&#39;</span>
+<span class="go">  @axes = 'polar_angle'</span>
+<span class="go">  @signal = 'intensity'</span>
 <span class="go">  intensity = float64(101)</span>
 <span class="go">  polar_angle = float64(101)</span>
 </pre></div>
@@ -650,12 +649,12 @@ without embedding the axis in a tuple or list.</p>
 <code class="docutils literal notranslate"><span class="pre">nxsignal</span></code> and <code class="docutils literal notranslate"><span class="pre">nxaxes</span></code> properties, respectively:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">phi</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">101</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">=</span><span class="n">NXdata</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">nxsignal</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;intensity&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">nxaxes</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;polar_angle&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">nxsignal</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'intensity'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">nxaxes</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'polar_angle'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;polar_angle&#39;</span>
-<span class="go">  @signal = &#39;intensity&#39;</span>
+<span class="go">  @axes = 'polar_angle'</span>
+<span class="go">  @signal = 'intensity'</span>
 <span class="go">  intensity = float64(101)</span>
 <span class="go">  polar_angle = float64(101)</span>
 </pre></div>
@@ -664,8 +663,8 @@ without embedding the axis in a tuple or list.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">nxerrors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">)))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;polar_angle&#39;</span>
-<span class="go">  @signal = &#39;intensity&#39;</span>
+<span class="go">  @axes = 'polar_angle'</span>
+<span class="go">  @signal = 'intensity'</span>
 <span class="go">  intensity = float64(101)</span>
 <span class="go">  intensity_errors = float64(101)</span>
 <span class="go">  polar_angle = float64(101)</span>
@@ -676,10 +675,10 @@ without embedding the axis in a tuple or list.</p>
 <p>In a NXdata group, errors for each field are defined by
 another field with ‘_errors’ appended to the name.</p>
 </div>
-</div>
-</div>
-<div class="section" id="nexus-links">
-<h3>NeXus Links<a class="headerlink" href="#nexus-links" title="Permalink to this headline">¶</a></h3>
+</section>
+</section>
+<section id="nexus-links">
+<h3>NeXus Links<a class="headerlink" href="#nexus-links" title="Link to this heading">¶</a></h3>
 <p>NeXus allows groups and fields to be assigned to multiple locations
 through the use of links. These objects have the class NXlink and
 contain the attribute <code class="docutils literal notranslate"><span class="pre">target</span></code>, which identifies the parent object. It
@@ -688,30 +687,30 @@ Links</a> below).</p>
 <p>For example, the polar angle and time-of-flight arrays may logically be
 stored with the detector information in a NXdetector group that is one
 of the NXinstrument subgroups:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;instrument&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'instrument'</span><span class="p">]</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">instrument:NXinstrument</span>
 <span class="go">  detector:NXdetector</span>
 <span class="go">   distance = float32(128)</span>
-<span class="go">     @units = &#39;metre&#39;</span>
+<span class="go">     @units = 'metre'</span>
 <span class="go">   polar_angle = float32(128)</span>
-<span class="go">     @units = &#39;radian&#39;</span>
+<span class="go">     @units = 'radian'</span>
 <span class="go">   time_of_flight = float32(8252)</span>
-<span class="go">     @target = &#39;/entry/instrument/detector/time_of_flight&#39;</span>
-<span class="go">     @units = &#39;microsecond&#39;</span>
+<span class="go">     @target = '/entry/instrument/detector/time_of_flight'</span>
+<span class="go">     @units = 'microsecond'</span>
 </pre></div>
 </div>
 <p>However, they may also be needed as plotting axes in a NXdata group:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;data&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'data'</span><span class="p">]</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = [&#39;polar_angle&#39; &#39;time_of_flight&#39;]</span>
+<span class="go">  @axes = ['polar_angle' 'time_of_flight']</span>
 <span class="go">  @signal = data</span>
 <span class="go">  data = uint32(128x8251)</span>
 <span class="go">  polar_angle = float32(128)</span>
-<span class="go">    @target = &#39;/entry/instrument/detector/polar_angle&#39;</span>
-<span class="go">    @units = &#39;radian&#39;</span>
+<span class="go">    @target = '/entry/instrument/detector/polar_angle'</span>
+<span class="go">    @units = 'radian'</span>
 <span class="go">  time_of_flight = float32(8252)</span>
-<span class="go">    @target = &#39;/entry/instrument/detector/time_of_flight&#39;</span>
-<span class="go">    @units = &#39;microsecond&#39;</span>
+<span class="go">    @target = '/entry/instrument/detector/time_of_flight'</span>
+<span class="go">    @units = 'microsecond'</span>
 </pre></div>
 </div>
 <p>Links allow the same data to be used in different contexts without using
@@ -726,13 +725,13 @@ does not need to worry if the object is parent or child. The data values
 and NeXus attributes of the parent to the NXlink object can be accessed
 directly through the child object. The parent object can be referenced
 directly, if required, using the <code class="docutils literal notranslate"><span class="pre">nxlink</span></code> attribute:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;data/time_of_flight&#39;</span><span class="p">]</span>
-<span class="go">NXlink(&#39;/entry/instrument/detector/time_of_flight&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;data/time_of_flight&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">nxdata</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">'data/time_of_flight'</span><span class="p">]</span>
+<span class="go">NXlink('/entry/instrument/detector/time_of_flight')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">'data/time_of_flight'</span><span class="p">]</span><span class="o">.</span><span class="n">nxdata</span>
 <span class="go">array([   500.,    502.,    504., ...,  16998.,  17000.,  17002.], dtype=float32)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;data/time_of_flight&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">units</span>
-<span class="go">&#39;microsecond&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;data/time_of_flight&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">nxlink</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">'data/time_of_flight'</span><span class="p">]</span><span class="o">.</span><span class="n">units</span>
+<span class="go">'microsecond'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">'data/time_of_flight'</span><span class="p">]</span><span class="o">.</span><span class="n">nxlink</span>
 <span class="go">NXfield(dtype=float32,shape=(8252,))</span>
 </pre></div>
 </div>
@@ -740,15 +739,15 @@ directly, if required, using the <code class="docutils literal notranslate"><spa
 <p class="admonition-title">Note</p>
 <p>The absolute path of the data with respect to the root object
 of the NeXus tree is given by the nxpath property:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;data/time_of_flight&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">nxpath</span>
-<span class="go">&#39;/entry/data/time_of_flight&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;data/time_of_flight&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">nxlink</span><span class="o">.</span><span class="n">nxpath</span>
-<span class="go">&#39;/entry/instrument/bank1/time_of_flight&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">'data/time_of_flight'</span><span class="p">]</span><span class="o">.</span><span class="n">nxpath</span>
+<span class="go">'/entry/data/time_of_flight'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">entry</span><span class="p">[</span><span class="s1">'data/time_of_flight'</span><span class="p">]</span><span class="o">.</span><span class="n">nxlink</span><span class="o">.</span><span class="n">nxpath</span>
+<span class="go">'/entry/instrument/bank1/time_of_flight'</span>
 </pre></div>
 </div>
 </div>
-<div class="section" id="creating-a-link">
-<h4>Creating a Link<a class="headerlink" href="#creating-a-link" title="Permalink to this headline">¶</a></h4>
+<section id="creating-a-link">
+<h4>Creating a Link<a class="headerlink" href="#creating-a-link" title="Link to this heading">¶</a></h4>
 <p>Links can be created using the target object as the argument assigned
 to another group:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
@@ -758,25 +757,25 @@ to another group:</p>
 <span class="go">    instrument:NXinstrument</span>
 <span class="go">      detector:NXdetector</span>
 <span class="go">        polar_angle = float64(192)</span>
-<span class="go">          @units = &#39;radian&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/data/polar_angle&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">NXlink</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/instrument/detector/polar_angle&#39;</span><span class="p">])</span>
+<span class="go">          @units = 'radian'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/data/polar_angle'</span><span class="p">]</span><span class="o">=</span><span class="n">NXlink</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/instrument/detector/polar_angle'</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>It is also possible to create links using the makelink method, which
 takes the parent object and, optionally, a new name as arguments:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/data&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">makelink</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/instrument/detector/polar_angle&#39;</span><span class="p">])</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/data'</span><span class="p">]</span><span class="o">.</span><span class="n">makelink</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/instrument/detector/polar_angle'</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">root:NXroot</span>
 <span class="go">  entry:NXentry</span>
 <span class="go">    data:NXdata</span>
 <span class="go">      polar_angle = float64(192)</span>
-<span class="go">        @target = &#39;/entry/instrument/detector/polar_angle&#39;</span>
-<span class="go">        @units = &#39;radian&#39;</span>
+<span class="go">        @target = '/entry/instrument/detector/polar_angle'</span>
+<span class="go">        @units = 'radian'</span>
 <span class="go">    instrument:NXinstrument</span>
 <span class="go">      detector:NXdetector</span>
 <span class="go">        polar_angle = float64(192)</span>
-<span class="go">          @target = &#39;/entry/instrument/detector/polar_angle&#39;</span>
-<span class="go">          @units = &#39;radian&#39;</span>
+<span class="go">          @target = '/entry/instrument/detector/polar_angle'</span>
+<span class="go">          @units = 'radian'</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -789,12 +788,12 @@ absolute path of the parent.</p>
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="treeapi.html#nexusformat.nexus.tree.NXgroup.makelink" title="nexusformat.nexus.tree.NXgroup.makelink"><code class="xref py py-mod docutils literal notranslate"><span class="pre">nexusformat.nexus.tree.NXgroup.makelink</span></code></a></p>
 </div>
-</div>
-<div class="section" id="external-links">
-<h4>External Links<a class="headerlink" href="#external-links" title="Permalink to this headline">¶</a></h4>
+</section>
+<section id="external-links">
+<h4>External Links<a class="headerlink" href="#external-links" title="Link to this heading">¶</a></h4>
 <p>It is also possible to link to a NeXus field that is stored in another
 file. This is accomplished using a similar syntax to internal links.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/data/data&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXlink</span><span class="p">(</span><span class="s1">&#39;/counts&#39;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="s1">&#39;external_counts.nxs&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/data/data'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXlink</span><span class="p">(</span><span class="s1">'/counts'</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="s1">'external_counts.nxs'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>In the case of external links, the first argument is the absolute path
@@ -803,8 +802,8 @@ is the absolute or relative file path of the external file.</p>
 <p>By default, the target file path is converted to a relative path with
 respect to the parent file. If it is required to store the absolute file
 path, add the keyword argument, <code class="docutils literal notranslate"><span class="pre">abspath=True</span></code>.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/data/data&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXlink</span><span class="p">(</span><span class="s1">&#39;/counts&#39;</span><span class="p">,</span>
-<span class="go">                                 file=&#39;/home/user/external_counts.nxs&#39;,</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/data/data'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXlink</span><span class="p">(</span><span class="s1">'/counts'</span><span class="p">,</span>
+<span class="go">                                 file='/home/user/external_counts.nxs',</span>
 <span class="go">                                 abspath=True)</span>
 </pre></div>
 </div>
@@ -814,22 +813,22 @@ path, add the keyword argument, <code class="docutils literal notranslate"><span
 file paths, the parent file will still open but the link
 will be broken.</p>
 </div>
-</div>
-<div class="section" id="modifying-links">
-<h4>Modifying Links<a class="headerlink" href="#modifying-links" title="Permalink to this headline">¶</a></h4>
+</section>
+<section id="modifying-links">
+<h4>Modifying Links<a class="headerlink" href="#modifying-links" title="Link to this heading">¶</a></h4>
 <p>The path to a linked object is given by the <code class="docutils literal notranslate"><span class="pre">nxtarget</span></code> property.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/data/polar_angle&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">nxtarget</span>
-<span class="go">&#39;entry/instrument/detector/polar_angle&#39;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/data/polar_angle'</span><span class="p">]</span><span class="o">.</span><span class="n">nxtarget</span>
+<span class="go">'entry/instrument/detector/polar_angle'</span>
 </pre></div>
 </div>
 <p>If the link is external, <code class="docutils literal notranslate"><span class="pre">nxtarget</span></code> returns the object path within the
 external file, whose file path is given by the <code class="docutils literal notranslate"><span class="pre">nxfilename</span></code> property.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">external_link</span> <span class="o">=</span> <span class="n">NXlink</span><span class="p">(</span><span class="s1">&#39;/counts&#39;</span><span class="p">,</span>
-<span class="go">                           file=&#39;/home/user/external_counts.nxs&#39;)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">external_link</span> <span class="o">=</span> <span class="n">NXlink</span><span class="p">(</span><span class="s1">'/counts'</span><span class="p">,</span>
+<span class="go">                           file='/home/user/external_counts.nxs')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">external_link</span><span class="o">.</span><span class="n">nxtarget</span>
-<span class="go">&#39;/counts&#39;</span>
+<span class="go">'/counts'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">external_link</span><span class="o">.</span><span class="n">nxfilename</span>
-<span class="go">&#39;/home/user/external_counts.nxs&#39;</span>
+<span class="go">'/home/user/external_counts.nxs'</span>
 </pre></div>
 </div>
 <p>HDF5 does not allow link targets to be changed, so the link has to be
@@ -841,21 +840,22 @@ NeXus object.</p>
 <p>If the link is external and <code class="docutils literal notranslate"><span class="pre">nxtarget</span></code> is a two-value tuple, the
 values correspond to the object path in the external file and the file
 path, respectively.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">external_link</span><span class="o">.</span><span class="n">nxtarget</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;/counts&#39;</span><span class="p">,</span>
-<span class="go">                              &#39;/home/user/external_counts.nxs&#39;)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">external_link</span><span class="o">.</span><span class="n">nxtarget</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'/counts'</span><span class="p">,</span>
+<span class="go">                              '/home/user/external_counts.nxs')</span>
 </pre></div>
 </div>
-</div>
-</div>
-</div>
-<div class="section" id="plotting-nexus-data">
-<h2>Plotting NeXus Data<a class="headerlink" href="#plotting-nexus-data" title="Permalink to this headline">¶</a></h2>
+</section>
+</section>
+</section>
+<section id="plotting-nexus-data">
+<h2>Plotting NeXus Data<a class="headerlink" href="#plotting-nexus-data" title="Link to this heading">¶</a></h2>
 <p>NXdata, NXmonitor, and NXlog groups all have a plot method, which
 automatically determines what should be plotted:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="_images/simple-plot.png"><img alt="_images/simple-plot.png" class="align-center" src="_images/simple-plot.png" style="width: 80%;" /></a>
+<a class="reference internal image-reference" href="_images/simple-plot.png"><img alt="_images/simple-plot.png" class="align-center" src="_images/simple-plot.png" style="width: 80%;" />
+</a>
 <p>Note that the plot method uses the NeXus attributes within the groups to
 determine automatically which NXfield is the signal, what its rank and
 dimensions are, and which NXfields define the plottable axes. The same
@@ -876,8 +876,8 @@ data set using ‘over=True’. By default, each plot has a new color, but
 conventional Matplotlib keywords can be used to change markers and
 colors:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">&#39;r-&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">over</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;r&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">'r-'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">over</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'r'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>If the NXdata group contains RGB(A) image data, <em>i.e.</em>, the signal is a
@@ -898,8 +898,8 @@ attribute is set, the default NXentry and/or NXdata groups
 are used. Otherwise, the first valid NXdata group found in an
 iterative search is used.</p>
 </div>
-<div class="section" id="additional-plot-methods">
-<h3>Additional Plot Methods<a class="headerlink" href="#additional-plot-methods" title="Permalink to this headline">¶</a></h3>
+<section id="additional-plot-methods">
+<h3>Additional Plot Methods<a class="headerlink" href="#additional-plot-methods" title="Link to this heading">¶</a></h3>
 <p>As a convenience, additional plot methods can be used instead of adding
 extra keywords.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="o">.</span><span class="n">oplot</span><span class="p">()</span>
@@ -909,14 +909,14 @@ extra keywords.</p>
 </div>
 <p>These are equivalent to setting the ‘over’, ‘log’, and ‘image’ keywords
 to True when invoking the plot method.</p>
-</div>
-</div>
-<div class="section" id="manipulating-nexus-data">
-<h2>Manipulating NeXus Data<a class="headerlink" href="#manipulating-nexus-data" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="arithmetic-operations">
-<h3>Arithmetic Operations<a class="headerlink" href="#arithmetic-operations" title="Permalink to this headline">¶</a></h3>
-<div class="section" id="nxfield">
-<h4>NXfield<a class="headerlink" href="#nxfield" title="Permalink to this headline">¶</a></h4>
+</section>
+</section>
+<section id="manipulating-nexus-data">
+<h2>Manipulating NeXus Data<a class="headerlink" href="#manipulating-nexus-data" title="Link to this heading">¶</a></h2>
+<section id="arithmetic-operations">
+<h3>Arithmetic Operations<a class="headerlink" href="#arithmetic-operations" title="Link to this heading">¶</a></h3>
+<section id="nxfield">
+<h4>NXfield<a class="headerlink" href="#nxfield" title="Link to this heading">¶</a></h4>
 <p>NXfields usually consist of arrays of numeric data with associated
 metadata, the NeXus attributes (the exception is when they contain
 character strings). This makes them similar to NumPy arrays, and this
@@ -942,7 +942,7 @@ were NumPy ndarrays:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(4,)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">dtype</span>
-<span class="go">dtype(&#39;float64&#39;)</span>
+<span class="go">dtype('float64')</span>
 </pre></div>
 </div>
 <p>Such operations return valid NXfield objects containing the same
@@ -950,7 +950,7 @@ attributes as the first NXobject in the expression. The ‘reshape’ and
 ‘transpose’ methods also return NXfield objects.</p>
 <p>NXfields can be compared to other NXfields (this is a comparison of
 their NumPy arrays):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">((</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">2.5</span><span class="p">,</span><span class="mf">3.5</span><span class="p">)),</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">((</span><span class="mf">1.5</span><span class="p">,</span><span class="mf">2.5</span><span class="p">,</span><span class="mf">3.5</span><span class="p">)),</span><span class="n">name</span><span class="o">=</span><span class="s1">'y'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">==</span> <span class="n">y</span>
 <span class="go">True</span>
 </pre></div>
@@ -978,8 +978,8 @@ easily be converted to an NXfield:</p>
 <span class="go">array([ 1.        ,  1.41421356,  1.73205081,  2.        ])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">NXdata</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;x&#39;</span>
-<span class="go">  @signal = &#39;signal&#39;</span>
+<span class="go">  @axes = 'x'</span>
+<span class="go">  @signal = 'signal'</span>
 <span class="go">  signal = [ 0.84147098  0.90929743  0.14112001 -0.7568025 ]</span>
 <span class="go">  x = [ 1.  2.  3.  4.]</span>
 </pre></div>
@@ -993,50 +993,50 @@ easily be converted to an NXfield:</p>
 </pre></div>
 </div>
 </div>
-</div>
-<div class="section" id="nxdata-operations">
-<h4>NXdata Operations<a class="headerlink" href="#nxdata-operations" title="Permalink to this headline">¶</a></h4>
+</section>
+<section id="nxdata-operations">
+<h4>NXdata Operations<a class="headerlink" href="#nxdata-operations" title="Link to this heading">¶</a></h4>
 <p>Similar operations can also be performed on whole NXdata groups. If two
 NXdata groups are to be added, the rank and dimensions of the main
 signal array must match (although the names could be different):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="n">name</span><span class="o">=</span><span class="s1">'y'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">y</span>
 <span class="go">NXfield(name=y,value=[ 0.99749499  0.59847214 -0.35078323])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">=</span><span class="n">NXdata</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">x</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;x&#39;</span>
-<span class="go">  @signal = &#39;y&#39;</span>
+<span class="go">  @axes = 'x'</span>
+<span class="go">  @signal = 'y'</span>
 <span class="go">  x = [ 1.5  2.5  3.5]</span>
 <span class="go">  y = [ 0.99749499  0.59847214 -0.35078323]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">((</span><span class="n">a</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;x&#39;</span>
-<span class="go">  @signal = &#39;y&#39;</span>
+<span class="go">  @axes = 'x'</span>
+<span class="go">  @signal = 'y'</span>
 <span class="go">  x = [ 1.5  2.5  3.5]</span>
 <span class="go">  y = [ 1.99749499  1.59847214  0.64921677]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;x&#39;</span>
-<span class="go">  @signal = &#39;y&#39;</span>
+<span class="go">  @axes = 'x'</span>
+<span class="go">  @signal = 'y'</span>
 <span class="go">  x = [ 1.5  2.5  3.5]</span>
 <span class="go">  y = [ 1.99498997  1.19694429 -0.70156646]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">((</span><span class="n">a</span><span class="o">+</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;x&#39;</span>
-<span class="go">  @signal = &#39;y&#39;</span>
+<span class="go">  @axes = 'x'</span>
+<span class="go">  @signal = 'y'</span>
 <span class="go">  x = [ 1.5  2.5  3.5]</span>
 <span class="go">  y = [ 1.99498997  1.19694429 -0.70156646]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">((</span><span class="n">a</span><span class="o">-</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;x&#39;</span>
-<span class="go">  @signal = &#39;y&#39;</span>
+<span class="go">  @axes = 'x'</span>
+<span class="go">  @signal = 'y'</span>
 <span class="go">  x = [ 1.5  2.5  3.5]</span>
 <span class="go">  y = [ 0.  0.  0.]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">((</span><span class="n">a</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;x&#39;</span>
-<span class="go">  @signal = &#39;y&#39;</span>
+<span class="go">  @axes = 'x'</span>
+<span class="go">  @signal = 'y'</span>
 <span class="go">  x = [ 1.5  2.5  3.5]</span>
 <span class="go">  y = [ 0.49874749  0.29923607 -0.17539161]</span>
 </pre></div>
@@ -1045,15 +1045,15 @@ signal array must match (although the names could be different):</p>
 propagated according to the operand:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;x&#39;</span>
-<span class="go">  @signal = &#39;y&#39;</span>
+<span class="go">  @axes = 'x'</span>
+<span class="go">  @signal = 'y'</span>
 <span class="go">  x = [ 1.5  2.5  3.5]</span>
 <span class="go">  y = [ 0.99749499  0.59847214  0.35078323]</span>
 <span class="go">  y_errors = [ 0.99874671  0.77360981  0.59226956]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">((</span><span class="n">a</span><span class="o">+</span><span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;x&#39;</span>
-<span class="go">  @signal = &#39;y&#39;</span>
+<span class="go">  @axes = 'x'</span>
+<span class="go">  @signal = 'y'</span>
 <span class="go">  x = [ 1.5  2.5  3.5]</span>
 <span class="go">  y = [ 1.99498997  1.19694429  0.70156646]</span>
 <span class="go">  y_errors = [ 1.41244114  1.09404949  0.83759564]</span>
@@ -1072,8 +1072,8 @@ of all the metadata contained in the original NXdata group:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">=</span><span class="n">NXdata</span><span class="p">(</span><span class="n">X</span><span class="o">*</span><span class="n">Y</span><span class="p">,(</span><span class="n">y</span><span class="p">,</span><span class="n">x</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = [&#39;axis1&#39; &#39;axis2&#39;]</span>
-<span class="go">  @signal = &#39;signal&#39;</span>
+<span class="go">  @axes = ['axis1' 'axis2']</span>
+<span class="go">  @signal = 'signal'</span>
 <span class="go">  axis1 = [ 0.  1.  2.  3.]</span>
 <span class="go">  axis2 = [ 0.  1.  2.]</span>
 <span class="go">  signal = float64(3x4)</span>
@@ -1121,12 +1121,12 @@ assuming the signal is one-dimensional:</p>
 </dl>
 </li>
 </ul>
-</div>
-</div>
-<div class="section" id="slicing">
-<h3>Slicing<a class="headerlink" href="#slicing" title="Permalink to this headline">¶</a></h3>
-<div class="section" id="nxfields">
-<h4>NXfields<a class="headerlink" href="#nxfields" title="Permalink to this headline">¶</a></h4>
+</section>
+</section>
+<section id="slicing">
+<h3>Slicing<a class="headerlink" href="#slicing" title="Link to this heading">¶</a></h3>
+<section id="nxfields">
+<h4>NXfields<a class="headerlink" href="#nxfields" title="Link to this heading">¶</a></h4>
 <p>A slice of an NXfield can be obtained using the usual Python indexing
 syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span><span class="mi">101</span><span class="p">))</span>
@@ -1140,9 +1140,9 @@ values themselves (assuming the array is monotonic):</p>
 <span class="go">[ 0.50265482  0.56548668  0.62831853 ...,  1.38230077  1.44513262 1.50796447]</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="nxdata">
-<h4>NXdata<a class="headerlink" href="#nxdata" title="Permalink to this headline">¶</a></h4>
+</section>
+<section id="nxdata">
+<h4>NXdata<a class="headerlink" href="#nxdata" title="Link to this heading">¶</a></h4>
 <p>It is also possible to slice whole NXdata groups. In this case, the
 slicing works on the multidimensional NXfield, but the full NXdata group
 is returned with both the signal data and the associated axes limited by
@@ -1162,18 +1162,18 @@ sum() method. This employs the NumPy array sum() method:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">=</span><span class="n">NXdata</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">Y</span><span class="p">),</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">x</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = [&#39;axis1&#39; &#39;axis2&#39;]</span>
-<span class="go">  @signal = &#39;signal&#39;</span>
+<span class="go">  @axes = ['axis1' 'axis2']</span>
+<span class="go">  @signal = 'signal'</span>
 <span class="go">  axis1 = float64(41)</span>
 <span class="go">  axis2 = float64(41)</span>
 <span class="go">  signal = float64(41x41)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;axis2&#39;</span>
-<span class="go">  @signal = &#39;signal&#39;</span>
+<span class="go">  @axes = 'axis2'</span>
+<span class="go">  @signal = 'signal'</span>
 <span class="go">  axis2 = float64(41)</span>
 <span class="go">  signal = float64(41)</span>
-<span class="go">    @long_name = &#39;Integral from 0.0 to 6.28318530718&#39;</span>
+<span class="go">    @long_name = 'Integral from 0.0 to 6.28318530718'</span>
 </pre></div>
 </div>
 <p>This can be extended to higher dimensions, using a tuple as the sum()
@@ -1181,25 +1181,25 @@ argument. The following code projects a NXdata group, whose signal is a
 three-dimensional array, down to a one-dimensional NXdata group. The
 average values of the summed axes are stored as fields, with attributes
 showing the range of the summation.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">signal</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">)),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;v&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">5.0</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">4.0</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">z</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">3.0</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;z&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">signal</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">)),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'v'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">5.0</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">4.0</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">z</span><span class="o">=</span><span class="n">NXfield</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">3.0</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'z'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">d</span><span class="o">=</span><span class="n">NXdata</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = [&#39;z&#39;, &#39;y&#39;, &#39;x&#39;]</span>
-<span class="go">  @signal = &#39;v&#39;</span>
+<span class="go">  @axes = ['z', 'y', 'x']</span>
+<span class="go">  @signal = 'v'</span>
 <span class="go">  v = int64(3x4x5)</span>
 <span class="go">  x = float64(5)</span>
 <span class="go">  y = float64(4)</span>
 <span class="go">  z = [0. 1. 2.]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">tree</span><span class="p">)</span>
 <span class="go">data:NXdata</span>
-<span class="go">  @axes = &#39;x&#39;</span>
-<span class="go">  @signal = &#39;v&#39;</span>
+<span class="go">  @axes = 'x'</span>
+<span class="go">  @signal = 'v'</span>
 <span class="go">  @summed_bins = 12</span>
-<span class="go">  title = &#39;data/data&#39;</span>
+<span class="go">  title = 'data/data'</span>
 <span class="go">  v = int64(5)</span>
 <span class="go">  x = float64(5)</span>
 <span class="go">  y = 1.5</span>
@@ -1214,27 +1214,27 @@ showing the range of the summation.</p>
 </div>
 <p>The <a class="reference internal" href="pythongui.html"><span class="doc">Python Graphical User Interface</span></a> provides a menu-based approach to simplify the
 plotting of 1D and 2D data projections of multidimensional data.</p>
-</div>
-</div>
-</div>
-<div class="section" id="saving-nexus-data">
-<h2>Saving NeXus Data<a class="headerlink" href="#saving-nexus-data" title="Permalink to this headline">¶</a></h2>
+</section>
+</section>
+</section>
+<section id="saving-nexus-data">
+<h2>Saving NeXus Data<a class="headerlink" href="#saving-nexus-data" title="Link to this heading">¶</a></h2>
 <p>Every NeXus object, whether it is a group or a field, has a save()
 method as illustrated in <a class="reference internal" href="#creating-nexus-data">Creating NeXus Data</a>.:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">&#39;example.nxs&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">'example.nxs'</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="section" id="nxroot-groups">
-<h3>NXroot Groups<a class="headerlink" href="#nxroot-groups" title="Permalink to this headline">¶</a></h3>
+<section id="nxroot-groups">
+<h3>NXroot Groups<a class="headerlink" href="#nxroot-groups" title="Link to this heading">¶</a></h3>
 <p>If the NeXus object is a NXroot group, the save() method saves the whole
 NeXus tree. The filename can only be omitted if the tree is being saved
 to a file that was loaded with read/write access. In this case, the
 format argument is ignored. If the tree was loaded with readonly access,
 any modifications must be saved to a new file specified by the filename
 argument.</p>
-</div>
-<div class="section" id="other-objects">
-<h3>Other Objects<a class="headerlink" href="#other-objects" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="other-objects">
+<h3>Other Objects<a class="headerlink" href="#other-objects" title="Link to this heading">¶</a></h3>
 <p>If the object is not a NXroot group, a new file will be created
 containing the selected object and its children. A filename <em>must</em> be
 specified. Saving non-NXroot data allows parts of a NeXus tree to be
@@ -1242,10 +1242,10 @@ saved for later use, <em>e.g.</em>, to store an NXsample group that will be
 added to other files. The saved NeXus object is wrapped in an NXroot
 group and an NXentry group (with name ‘entry’), if necessary, in order
 to produce a valid NeXus file.</p>
-</div>
-</div>
-<div class="section" id="validating-nexus-data">
-<h2>Validating NeXus Data<a class="headerlink" href="#validating-nexus-data" title="Permalink to this headline">¶</a></h2>
+</section>
+</section>
+<section id="validating-nexus-data">
+<h2>Validating NeXus Data<a class="headerlink" href="#validating-nexus-data" title="Link to this heading">¶</a></h2>
 <p>NeXus groups can be checked against the current definitions of the NeXus
 standard to look for non-compliant entries. The results are colorized,
 with errors printed in red, warnings printed in orange, and
@@ -1256,7 +1256,7 @@ be filtered, with only warnings and errors output by default.</p>
 <li><dl>
 <dt>check():</dt><dd><p>This checks the contents of the NeXus group and its children against
 the base class definition.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample'</span><span class="p">]</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd>
@@ -1269,7 +1269,7 @@ specified as a keyword argument. This checks that the fields and
 groups required by the application definition are included. This
 method can only be applied to NXentry, NXsubentry, and NXroot groups
 (in which the first entry is selected).</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;data&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'data'</span><span class="p">]</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd>
@@ -1277,7 +1277,7 @@ method can only be applied to NXentry, NXsubentry, and NXroot groups
 </li>
 <li><dl>
 <dt>inspect():</dt><dd><p>This displays the base class definition as formatted XML.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">inspect</span><span class="p">(</span><span class="n">info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry'</span><span class="p">]</span><span class="o">.</span><span class="n">inspect</span><span class="p">(</span><span class="n">info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd>
@@ -1325,9 +1325,9 @@ application definitions.</p>
 </li>
 </ul>
 <p>The options of each script are described in <a class="reference internal" href="#command-line-scripts"><span class="std std-ref">Command-Line Scripts</span></a>.</p>
-</div>
-<div class="section" id="nexus-file-operations">
-<h2>NeXus File Operations<a class="headerlink" href="#nexus-file-operations" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="nexus-file-operations">
+<h2>NeXus File Operations<a class="headerlink" href="#nexus-file-operations" title="Link to this heading">¶</a></h2>
 <p>Changes to a NeXus tree that has been loaded from disk or saved to a
 file are automatically updated in the HDF5 file, assuming that it is
 opened with read/write permissions. This means that the tree is always
@@ -1342,11 +1342,11 @@ externally modified file changes to red.</p>
 <p>When a file is loaded, using the <code class="docutils literal notranslate"><span class="pre">nxload</span></code> function, the <code class="docutils literal notranslate"><span class="pre">nxfile</span></code>
 attribute of the root group is an <code class="docutils literal notranslate"><span class="pre">NXFile</span></code> object, which is thin
 wrapper over the underlying <a class="reference external" href="http://docs.h5py.org/en/stable/high/file.html">h5py.File</a> object:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span> <span class="o">=</span> <span class="n">nxload</span><span class="p">(</span><span class="s1">&#39;chopper.nxs&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry&#39;</span><span class="p">]</span>
-<span class="go">NXentry(&#39;entry&#39;)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="o">.</span><span class="n">nxfile</span><span class="p">[</span><span class="s1">&#39;/entry&#39;</span><span class="p">]</span>
-<span class="go">&lt;HDF5 group &quot;/entry&quot; (10 members)&gt;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">root</span> <span class="o">=</span> <span class="n">nxload</span><span class="p">(</span><span class="s1">'chopper.nxs'</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="p">[</span><span class="s1">'entry'</span><span class="p">]</span>
+<span class="go">NXentry('entry')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">root</span><span class="o">.</span><span class="n">nxfile</span><span class="p">[</span><span class="s1">'/entry'</span><span class="p">]</span>
+<span class="go">&lt;HDF5 group "/entry" (10 members)&gt;</span>
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">nxload</span></code> function can also be used to create a new file with the
@@ -1360,8 +1360,8 @@ If it is referenced, the underlying <code class="docutils literal notranslate"><
 is left open. It should be explicitly closed by calling
 <code class="docutils literal notranslate"><span class="pre">root.nxfile.close()</span></code>. The current status of the file can be determined by calling <code class="docutils literal notranslate"><span class="pre">root.nxfile.is_open()</span></code>.</p>
 </div>
-<div class="section" id="multiple-operations">
-<h3>Multiple operations<a class="headerlink" href="#multiple-operations" title="Permalink to this headline">¶</a></h3>
+<section id="multiple-operations">
+<h3>Multiple operations<a class="headerlink" href="#multiple-operations" title="Link to this heading">¶</a></h3>
 <p>When a change is made to a NeXus file, which is open with read/write
 access, it is automatically opened, updated, and then closed to ensure
 that any changes are flushed to the file and other processes can read
@@ -1369,9 +1369,9 @@ the file if necessary. When writing or modifying multiple items in the
 file, it is possible to use a context manager to prevent multiple
 open/close operations:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">root</span><span class="o">.</span><span class="n">nxfile</span><span class="p">:</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXsample</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample/temperature&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;K&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample/mass&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;g&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXsample</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample/temperature'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'K'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample/mass'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'g'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The file will be opened at the start of the of the <code class="docutils literal notranslate"><span class="pre">with</span></code> clause and
@@ -1392,15 +1392,15 @@ before and after the file access, respectively. To make this analogy
 clearer, <code class="docutils literal notranslate"><span class="pre">nxopen</span></code> was added as an alias to <code class="docutils literal notranslate"><span class="pre">nxload</span></code>.</p>
 <p>In the following code, a NeXus file is created, filled with NeXus
 objects and then closed.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">nxopen</span><span class="p">(</span><span class="s1">&#39;nexus_file.nxs&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">root</span><span class="p">:</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXentry</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXsample</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample/temperature&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;K&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">nxopen</span><span class="p">(</span><span class="s1">'nexus_file.nxs'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">root</span><span class="p">:</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXentry</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXsample</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample/temperature'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'K'</span><span class="p">)</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="file-locking">
-<h3>File Locking<a class="headerlink" href="#file-locking" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="file-locking">
+<h3>File Locking<a class="headerlink" href="#file-locking" title="Link to this heading">¶</a></h3>
 <p>The context manager can also be used to lock the NeXus file to prevent
 other processes from accessing the file. According to the <a class="reference external" href="https://support.hdfgroup.org/HDF5/hdf5-quest.html#gconc">HDF5
 documentation</a>, concurrent
@@ -1433,20 +1433,20 @@ same directory as the NeXus file, but this will fail if the user does
 not have sufficient permissions to create the file in that directory.
 For this reason, it is possible to define another directory with relaxed
 group and/or world permissions to store the lock files.</p>
-<div class="section" id="configuring-file-locks">
-<h4>Configuring File Locks<a class="headerlink" href="#configuring-file-locks" title="Permalink to this headline">¶</a></h4>
+<section id="configuring-file-locks">
+<h4>Configuring File Locks<a class="headerlink" href="#configuring-file-locks" title="Link to this heading">¶</a></h4>
 <p>File-locking is configured using <code class="docutils literal notranslate"><span class="pre">nxgetconfig</span></code> and <code class="docutils literal notranslate"><span class="pre">nxsetconfig</span></code>
 (see next section). File locking is enabled by setting a non-zero value
 for the <code class="docutils literal notranslate"><span class="pre">lock</span></code> parameter, which defines the length of time the process
 will wait before triggering a <code class="docutils literal notranslate"><span class="pre">NXLockException</span></code> exception. Then, the
 context manager described above will create and remove the  lock file at
 the beginning and end of the <code class="docutils literal notranslate"><span class="pre">with</span></code> clause, respectively.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">nxgetconfig</span><span class="p">(</span><span class="s1">&#39;lock&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">nxgetconfig</span><span class="p">(</span><span class="s1">'lock'</span><span class="p">)</span>
 <span class="go">0</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">nxsetconfig</span><span class="p">(</span><span class="n">lock</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">root</span><span class="o">.</span><span class="n">nxfile</span><span class="p">:</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXsample</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">&#39;entry/sample/temperature&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;K&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXsample</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span>    <span class="n">root</span><span class="p">[</span><span class="s1">'entry/sample/temperature'</span><span class="p">]</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'K'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The lock file name is the name of the NeXus file with <code class="docutils literal notranslate"><span class="pre">.lock</span></code>
@@ -1464,16 +1464,16 @@ appended. If a stale lock is encountered, it may be cleared by calling
 <p>This lock is advisory. It is only guaranteed to work if the
 external process is also using <em>nexusformat</em>.</p>
 </div>
-</div>
-</div>
-</div>
-<div class="section" id="serializing-nexus-data">
-<h2>Serializing NeXus Data<a class="headerlink" href="#serializing-nexus-data" title="Permalink to this headline">¶</a></h2>
+</section>
+</section>
+</section>
+<section id="serializing-nexus-data">
+<h2>Serializing NeXus Data<a class="headerlink" href="#serializing-nexus-data" title="Link to this heading">¶</a></h2>
 <p>NeXus groups and fields have functions that allow them to be serialized
 and deserialized for transmission over a network. The NeXus objects are
 converted into Python dictionaries, whose values can be used to
 reconstruct the original file using class methods.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">input_root</span> <span class="o">=</span> <span class="n">nxload</span><span class="p">(</span><span class="s1">&#39;chopper.nxs&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">input_root</span> <span class="o">=</span> <span class="n">nxload</span><span class="p">(</span><span class="s1">'chopper.nxs'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">input_root</span><span class="o">.</span><span class="n">serialize</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">output_root</span> <span class="o">=</span> <span class="n">NXroot</span><span class="o">.</span><span class="n">deserialize</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
 </pre></div>
@@ -1485,25 +1485,25 @@ respective files will have to be separately serialized.
 deserialized and saved to the same relative file location
 before the links will be resolved.</p>
 </div>
-</div>
-<div class="section" id="configuration-parameters">
-<h2>Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="configuration-parameters">
+<h2>Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Link to this heading">¶</a></h2>
 <p>The <em>nexusformat</em> package uses a number of parameters to configure its
 default behavior. These are stored internally in a dictionary, which may
 be read or modified using the <code class="docutils literal notranslate"><span class="pre">nxgetconfig</span></code> and <code class="docutils literal notranslate"><span class="pre">nxsetconfig</span></code>
 functions, respectively.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">nxgetconfig</span><span class="p">()</span>
-<span class="go">{&#39;compression&#39;: &#39;gzip&#39;,</span>
-<span class="go"> &#39;definitions&#39;: None,</span>
-<span class="go"> &#39;encoding&#39;: &#39;utf-8&#39;,</span>
-<span class="go"> &#39;lock&#39;: 0,</span>
-<span class="go"> &#39;lockexpiry&#39;: 28800,</span>
-<span class="go"> &#39;lockdirectory&#39;: None,</span>
-<span class="go"> &#39;maxsize&#39;: 10000,</span>
-<span class="go"> &#39;memory&#39;: 2000,</span>
-<span class="go"> &#39;recursive&#39;: False}</span>
+<span class="go">{'compression': 'gzip',</span>
+<span class="go"> 'definitions': None,</span>
+<span class="go"> 'encoding': 'utf-8',</span>
+<span class="go"> 'lock': 0,</span>
+<span class="go"> 'lockexpiry': 28800,</span>
+<span class="go"> 'lockdirectory': None,</span>
+<span class="go"> 'maxsize': 10000,</span>
+<span class="go"> 'memory': 2000,</span>
+<span class="go"> 'recursive': False}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">nxsetconfig</span><span class="p">(</span><span class="n">memory</span><span class="o">=</span><span class="mi">4000</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">nxgetconfig</span><span class="p">(</span><span class="s1">&#39;memory&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nxgetconfig</span><span class="p">(</span><span class="s1">'memory'</span><span class="p">)</span>
 <span class="go">4000</span>
 </pre></div>
 </div>
@@ -1583,8 +1583,8 @@ the file. The default is <cite>False</cite>.</p>
 </dl>
 </li>
 </ul>
-<div class="section" id="environment-variables">
-<h3>Environment variables<a class="headerlink" href="#environment-variables" title="Permalink to this headline">¶</a></h3>
+<section id="environment-variables">
+<h3>Environment variables<a class="headerlink" href="#environment-variables" title="Link to this heading">¶</a></h3>
 <p>The configuration parameters can also be set by defining environment
 variables, defined either in a user’s login files or by a system
 administrator. This is particularly useful for setting a system-wide
@@ -1596,26 +1596,26 @@ manually by calling <code class="docutils literal notranslate"><span class="pre"
 be defined. The equivalent environment variable name is constructed by
 prefixing the parameter name in upper case by ‘NX_’, <em>e.g.</em>,
 <code class="docutils literal notranslate"><span class="pre">NX_COMPRESSION</span></code>, <code class="docutils literal notranslate"><span class="pre">NX_DEFINITIONS</span></code>, <code class="docutils literal notranslate"><span class="pre">NX_ENCODING</span></code>, <em>etc</em>.</p>
-</div>
-</div>
-<div class="section" id="command-line-scripts">
-<h2>Command-Line Scripts<a class="headerlink" href="#command-line-scripts" title="Permalink to this headline">¶</a></h2>
+</section>
+</section>
+<section id="command-line-scripts">
+<h2>Command-Line Scripts<a class="headerlink" href="#command-line-scripts" title="Link to this heading">¶</a></h2>
 <p>The <em>nexusformat</em> package installs a number of command-line scripts
 that can be run from a terminal without starting a Python session. Each
 script accepts the <code class="docutils literal notranslate"><span class="pre">-h</span></code> (<code class="docutils literal notranslate"><span class="pre">--help</span></code>) option, which prints a summary of
 its arguments, and the <code class="docutils literal notranslate"><span class="pre">-v</span></code> (<code class="docutils literal notranslate"><span class="pre">--version</span></code>) option, which prints the
 installed version of the package. The output of <code class="docutils literal notranslate"><span class="pre">--help</span></code> is reproduced
 below for each script.</p>
-<div class="section" id="nexusformat">
-<h3>nexusformat<a class="headerlink" href="#nexusformat" title="Permalink to this headline">¶</a></h3>
+<section id="nexusformat">
+<h3>nexusformat<a class="headerlink" href="#nexusformat" title="Link to this heading">¶</a></h3>
 <p>This prints the version of the <em>nexusformat</em> package that is installed.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ nexusformat
 nexusformat v2.0.4
 </pre></div>
 </div>
-</div>
-<div class="section" id="nxdir">
-<h3>nxdir<a class="headerlink" href="#nxdir" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="nxdir">
+<h3>nxdir<a class="headerlink" href="#nxdir" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">nxdir</span></code> prints the tree of a NeXus file to the terminal, equivalent to
 the <code class="docutils literal notranslate"><span class="pre">tree</span></code> property of an NXroot group. By default, all the groups and
 fields in the file are listed, but the <code class="docutils literal notranslate"><span class="pre">-s</span></code> option restricts the output
@@ -1630,12 +1630,12 @@ to the first level of the hierarchy.</p>
 <span class="n">options</span><span class="p">:</span>
   <span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>     <span class="n">show</span> <span class="n">this</span> <span class="n">help</span> <span class="n">message</span> <span class="ow">and</span> <span class="n">exit</span>
   <span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="o">--</span><span class="n">short</span>    <span class="nb">print</span> <span class="n">only</span> <span class="n">the</span> <span class="n">first</span> <span class="n">level</span>
-  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>  <span class="n">show</span> <span class="n">program</span><span class="s1">&#39;s version number and exit</span>
+  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>  <span class="n">show</span> <span class="n">program</span><span class="s1">'s version number and exit</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="nxcheck">
-<h3>nxcheck<a class="headerlink" href="#nxcheck" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="nxcheck">
+<h3>nxcheck<a class="headerlink" href="#nxcheck" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">nxcheck</span></code> checks the groups within a NeXus file against the base class
 definitions of the NeXus standard, as done by the <code class="docutils literal notranslate"><span class="pre">check</span></code> method of
 NXgroup objects. The <code class="docutils literal notranslate"><span class="pre">-p</span></code> option restricts the check to a single group
@@ -1669,12 +1669,12 @@ definitions.</p>
                         <span class="ow">and</span> <span class="n">errors</span>
   <span class="o">-</span><span class="n">w</span><span class="p">,</span> <span class="o">--</span><span class="n">warning</span>         <span class="n">output</span> <span class="n">warning</span> <span class="ow">and</span> <span class="n">error</span> <span class="n">messages</span> <span class="p">(</span><span class="n">default</span><span class="p">)</span>
   <span class="o">-</span><span class="n">e</span><span class="p">,</span> <span class="o">--</span><span class="n">error</span>           <span class="n">output</span> <span class="n">errors</span>
-  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">&#39;s version number and exit</span>
+  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">'s version number and exit</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="nxvalidate">
-<h3>nxvalidate<a class="headerlink" href="#nxvalidate" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="nxvalidate">
+<h3>nxvalidate<a class="headerlink" href="#nxvalidate" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">nxvalidate</span></code> validates a NXentry group in a NeXus file against an
 application definition, checking that all the fields and groups required
 by the definition are present and valid. It is equivalent to <code class="docutils literal notranslate"><span class="pre">nxcheck</span></code>
@@ -1698,7 +1698,7 @@ itself checked for structural errors before validation (see <code class="docutil
                         <span class="n">NeXus</span> <span class="n">file</span>
   <span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="o">--</span><span class="n">application</span> <span class="p">[</span><span class="n">APPLICATION</span><span class="p">]</span>
                         <span class="n">application</span> <span class="n">definition</span> <span class="n">to</span> <span class="n">validate</span> <span class="n">against</span><span class="p">;</span>
-                        <span class="k">if</span> <span class="n">omitted</span><span class="p">,</span> <span class="n">the</span> <span class="n">definition</span> <span class="ow">is</span> <span class="n">read</span> <span class="kn">from</span> <span class="nn">the</span>
+                        <span class="k">if</span> <span class="n">omitted</span><span class="p">,</span> <span class="n">the</span> <span class="n">definition</span> <span class="ow">is</span> <span class="n">read</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span>
                         <span class="n">file</span>
   <span class="o">-</span><span class="n">d</span><span class="p">,</span> <span class="o">--</span><span class="n">definitions</span> <span class="n">DEFINITIONS</span>
                         <span class="n">path</span> <span class="n">to</span> <span class="n">the</span> <span class="n">directory</span> <span class="n">containing</span> <span class="n">NeXus</span>
@@ -1707,12 +1707,12 @@ itself checked for structural errors before validation (see <code class="docutil
                         <span class="ow">and</span> <span class="n">errors</span>
   <span class="o">-</span><span class="n">w</span><span class="p">,</span> <span class="o">--</span><span class="n">warning</span>         <span class="n">output</span> <span class="n">warning</span> <span class="ow">and</span> <span class="n">error</span> <span class="n">messages</span> <span class="p">(</span><span class="n">default</span><span class="p">)</span>
   <span class="o">-</span><span class="n">e</span><span class="p">,</span> <span class="o">--</span><span class="n">error</span>           <span class="n">output</span> <span class="n">errors</span> <span class="n">only</span>
-  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">&#39;s version number and exit</span>
+  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">'s version number and exit</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="nxlint">
-<h3>nxlint<a class="headerlink" href="#nxlint" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="nxlint">
+<h3>nxlint<a class="headerlink" href="#nxlint" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">nxlint</span></code> checks one or more NXDL files for structural errors. It
 detects common authoring errors, such as <code class="docutils literal notranslate"><span class="pre">field</span></code> elements nested within
 other <code class="docutils literal notranslate"><span class="pre">field</span></code> elements, and, if the <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> schema file is present
@@ -1744,12 +1744,12 @@ writing or modifying application definitions.</p>
                         <span class="ow">and</span> <span class="n">errors</span>
   <span class="o">-</span><span class="n">w</span><span class="p">,</span> <span class="o">--</span><span class="n">warning</span>         <span class="n">output</span> <span class="n">warning</span> <span class="ow">and</span> <span class="n">error</span> <span class="n">messages</span> <span class="p">(</span><span class="n">default</span><span class="p">)</span>
   <span class="o">-</span><span class="n">e</span><span class="p">,</span> <span class="o">--</span><span class="n">error</span>           <span class="n">output</span> <span class="n">errors</span> <span class="n">only</span>
-  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">&#39;s version number and exit</span>
+  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">'s version number and exit</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="nxinspect">
-<h3>nxinspect<a class="headerlink" href="#nxinspect" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="nxinspect">
+<h3>nxinspect<a class="headerlink" href="#nxinspect" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">nxinspect</span></code> prints the definition of a NeXus base class as formatted
 XML, as done by the <code class="docutils literal notranslate"><span class="pre">inspect</span></code> method of NXgroup objects.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">nxinspect</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">d</span> <span class="n">DEFINITIONS</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">v</span><span class="p">]</span> <span class="n">baseclass</span>
@@ -1757,19 +1757,19 @@ XML, as done by the <code class="docutils literal notranslate"><span class="pre"
 <span class="n">Inspects</span> <span class="n">base</span> <span class="n">classes</span><span class="o">.</span>
 
 <span class="n">positional</span> <span class="n">arguments</span><span class="p">:</span>
-  <span class="n">baseclass</span>             <span class="n">base</span> <span class="k">class</span> <span class="nc">to</span> <span class="n">be</span> <span class="n">inspected</span>
+  <span class="n">baseclass</span>             <span class="n">base</span> <span class="k">class</span><span class="w"> </span><span class="nc">to</span> <span class="n">be</span> <span class="n">inspected</span>
 
 <span class="n">options</span><span class="p">:</span>
   <span class="o">-</span><span class="n">h</span><span class="p">,</span> <span class="o">--</span><span class="n">help</span>            <span class="n">show</span> <span class="n">this</span> <span class="n">help</span> <span class="n">message</span> <span class="ow">and</span> <span class="n">exit</span>
   <span class="o">-</span><span class="n">d</span><span class="p">,</span> <span class="o">--</span><span class="n">definitions</span> <span class="n">DEFINITIONS</span>
                         <span class="n">path</span> <span class="n">to</span> <span class="n">the</span> <span class="n">directory</span> <span class="n">containing</span> <span class="n">NeXus</span>
                         <span class="n">definitions</span>
-  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">&#39;s version number and exit</span>
+  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">'s version number and exit</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="nxduplicate">
-<h3>nxduplicate<a class="headerlink" href="#nxduplicate" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="nxduplicate">
+<h3>nxduplicate<a class="headerlink" href="#nxduplicate" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">nxduplicate</span></code> copies the contents of one NeXus file to a new file. The
 <code class="docutils literal notranslate"><span class="pre">-e</span></code> option replaces external links with copies of the data they point
 to, so that the new file is self-contained. An existing output file is
@@ -1787,12 +1787,12 @@ not replaced unless the <code class="docutils literal notranslate"><span class="
   <span class="o">-</span><span class="n">e</span><span class="p">,</span> <span class="o">--</span><span class="n">expand_external</span>
                         <span class="n">store</span> <span class="n">external</span> <span class="n">links</span> <span class="n">within</span> <span class="n">the</span> <span class="n">new</span> <span class="n">file</span>
   <span class="o">-</span><span class="n">o</span><span class="p">,</span> <span class="o">--</span><span class="n">overwrite</span>       <span class="n">overwrite</span> <span class="nb">any</span> <span class="n">existing</span> <span class="n">file</span>
-  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">&#39;s version number and exit</span>
+  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">'s version number and exit</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="nxconsolidate">
-<h3>nxconsolidate<a class="headerlink" href="#nxconsolidate" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="nxconsolidate">
+<h3>nxconsolidate<a class="headerlink" href="#nxconsolidate" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">nxconsolidate</span></code> combines the NXdata groups found at the same path in a
 series of NeXus files, <em>e.g.</em>, a sequence of scans, into a single
 NXdata group with an additional leading dimension. The data are not
@@ -1818,12 +1818,12 @@ Wild cards may be used to specify the input files.</p>
   <span class="o">-</span><span class="n">s</span><span class="p">,</span> <span class="o">--</span><span class="n">scan</span> <span class="n">SCAN</span>      <span class="n">path</span> <span class="n">to</span> <span class="n">the</span> <span class="n">scan</span> <span class="n">variable</span>
   <span class="o">-</span><span class="n">e</span><span class="p">,</span> <span class="o">--</span><span class="n">entry</span> <span class="n">ENTRY</span>    <span class="n">name</span> <span class="n">of</span> <span class="n">NXentry</span> <span class="n">group</span>
   <span class="o">-</span><span class="n">o</span><span class="p">,</span> <span class="o">--</span><span class="n">output</span> <span class="n">OUTPUT</span>  <span class="n">name</span> <span class="n">of</span> <span class="n">NeXus</span> <span class="n">output</span> <span class="n">file</span>
-  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>        <span class="n">show</span> <span class="n">program</span><span class="s1">&#39;s version number and exit</span>
+  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>        <span class="n">show</span> <span class="n">program</span><span class="s1">'s version number and exit</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="nxstack">
-<h3>nxstack<a class="headerlink" href="#nxstack" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="nxstack">
+<h3>nxstack<a class="headerlink" href="#nxstack" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">nxstack</span></code> stacks a series of image files, such as TIFF files, that
 have a common prefix and file extension, into a single three-dimensional
 array stored in a new NeXus file. The images are read using the <em>fabio</em>
@@ -1852,19 +1852,19 @@ can be compressed using the HDF5 compression method specified by <code class="do
   <span class="o">-</span><span class="n">r</span><span class="p">,</span> <span class="o">--</span><span class="n">reverse</span>         <span class="n">store</span> <span class="n">images</span> <span class="ow">in</span> <span class="n">reverse</span> <span class="n">order</span>
   <span class="o">-</span><span class="n">c</span><span class="p">,</span> <span class="o">--</span><span class="n">compression</span> <span class="n">COMPRESSION</span>
                         <span class="n">HDF5</span> <span class="n">compression</span> <span class="n">method</span>
-  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">&#39;s version number and exit</span>
+  <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="o">--</span><span class="n">version</span>         <span class="n">show</span> <span class="n">program</span><span class="s1">'s version number and exit</span>
 </pre></div>
 </div>
-</div>
-</div>
-</div>
+</section>
+</section>
+</section>
 
 
             <div class="clearer"></div>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -1962,7 +1962,7 @@ can be compressed using the HDF5 compression method specified by <code class="do
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
@@ -1970,13 +1970,13 @@ can be compressed using the HDF5 compression method specified by <code class="do
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
-<script>$('#searchbox').show(0);</script>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -1996,8 +1996,8 @@ can be compressed using the HDF5 compression method specified by <code class="do
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright Modified BSD License.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.5.0.
+    &#169; Copyright Modified BSD License.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
   </body>
 </html>

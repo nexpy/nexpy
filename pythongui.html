@@ -1,24 +1,23 @@
-
 <!DOCTYPE html>
 
-<html>
+<html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <title>Python Graphical User Interface &#8212; NeXpy 2.2.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css" />
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/doctools.js"></script>
-    <link rel="shortcut icon" href="_static/favicon.ico"/>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=34905f61" />
+    <script src="_static/documentation_options.js?v=b21de401"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Adding a File Importer" href="readers.html" />
     <link rel="prev" title="Python Interface to NeXus" href="pythonshell.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -43,8 +42,8 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <div class="section" id="python-graphical-user-interface">
-<h1>Python Graphical User Interface<a class="headerlink" href="#python-graphical-user-interface" title="Permalink to this headline">¶</a></h1>
+  <section id="python-graphical-user-interface">
+<h1>Python Graphical User Interface<a class="headerlink" href="#python-graphical-user-interface" title="Link to this heading">¶</a></h1>
 <p>A PyQT GUI has been created to make it easier to keep track of the
 loaded NeXus files and the results of any subsequent analysis. It is
 invoked from the command line by:</p>
@@ -56,7 +55,8 @@ invoked from the command line by:</p>
 <p>This assumes that the Python ‘bin’ directory is in your
 standard shell path.</p>
 </div>
-<a class="reference internal image-reference" href="_images/nexpy-gui.png"><img alt="_images/nexpy-gui.png" class="align-center" src="_images/nexpy-gui.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="_images/nexpy-gui.png"><img alt="_images/nexpy-gui.png" class="align-center" src="_images/nexpy-gui.png" style="width: 90%;" />
+</a>
 <p>The illustration shows the main features of the GUI:</p>
 <dl class="simple">
 <dt><strong>1) Tree Pane</strong></dt><dd><p>This contains the tree structure of NeXus or HDF5 files opened in
@@ -107,10 +107,10 @@ are displayed in the status bar.</p>
 displayed as a tooltip when the cursor hovers over it.</p>
 </dd>
 </dl>
-<div class="section" id="nexpy-menu-bar">
-<h2>NeXpy Menu Bar<a class="headerlink" href="#nexpy-menu-bar" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="file-menu">
-<h3>File Menu<a class="headerlink" href="#file-menu" title="Permalink to this headline">¶</a></h3>
+<section id="nexpy-menu-bar">
+<h2>NeXpy Menu Bar<a class="headerlink" href="#nexpy-menu-bar" title="Link to this heading">¶</a></h2>
+<section id="file-menu">
+<h3>File Menu<a class="headerlink" href="#file-menu" title="Link to this heading">¶</a></h3>
 <dl>
 <dt><strong>New…</strong></dt><dd><p>Creates a new workspace in the tree.</p>
 </dd>
@@ -257,13 +257,13 @@ of the plugins in the menu bar can also be changed.</p>
 possible to save them as the default for subsequent sessions.</p>
 </dd>
 </dl>
-</div>
-<div class="section" id="edit-menu">
-<h3>Edit Menu<a class="headerlink" href="#edit-menu" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="edit-menu">
+<h3>Edit Menu<a class="headerlink" href="#edit-menu" title="Link to this heading">¶</a></h3>
 <p>This menu contains editing functions that apply to the IPython shell.</p>
-</div>
-<div class="section" id="data-menu">
-<h3>Data Menu<a class="headerlink" href="#data-menu" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="data-menu">
+<h3>Data Menu<a class="headerlink" href="#data-menu" title="Link to this heading">¶</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This menu provides a number of functions that can be applied
@@ -315,7 +315,8 @@ window, and the radio buttons below it select the minimum severity
 of the messages that are shown (Info, Warning, or Error). Changing
 the level, the definitions directory, or the application definition
 automatically re-runs the most recently selected action.</p>
-<a class="reference internal image-reference" href="_images/validation-panel.png"><img alt="_images/validation-panel.png" class="align-center" src="_images/validation-panel.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="_images/validation-panel.png"><img alt="_images/validation-panel.png" class="align-center" src="_images/validation-panel.png" style="width: 90%;" />
+</a>
 <p>The following action buttons are available. Only one is active at a
 time; the button for the action whose results are currently
 displayed is shown as checked.</p>
@@ -482,14 +483,14 @@ before calling a non-linear least-squares fitting module.</p>
 </div>
 </dd>
 </dl>
-</div>
-<div class="section" id="view-menu">
-<h3>View Menu<a class="headerlink" href="#view-menu" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="view-menu">
+<h3>View Menu<a class="headerlink" href="#view-menu" title="Link to this heading">¶</a></h3>
 <p>This menu contains functions to enter full screen mode and
 increase/decrease font sizes.</p>
-</div>
-<div class="section" id="window-menu">
-<h3>Window Menu<a class="headerlink" href="#window-menu" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="window-menu">
+<h3>Window Menu<a class="headerlink" href="#window-menu" title="Link to this heading">¶</a></h3>
 <dl>
 <dt><strong>Show Tree</strong></dt><dd><p>Brings the tree view to the front and give it keyboard focus.</p>
 <div class="admonition note">
@@ -528,7 +529,8 @@ allows aspects of the plot, such as titles, axis labels, aspect
 ratios, skew angles, marker and line colors, and legends to be
 customized. All the open panels are displayed as tabs in a single
 window.</p>
-<a class="reference internal image-reference" href="_images/customize-panel.png"><img alt="_images/customize-panel.png" class="align-center" src="_images/customize-panel.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="_images/customize-panel.png"><img alt="_images/customize-panel.png" class="align-center" src="_images/customize-panel.png" style="width: 90%;" />
+</a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is equivalent to clicking the Edit button in the
@@ -544,7 +546,8 @@ values from one tab to the other if the plots are compatible. If the
 dynamically to any changes made to the other plot, whether made on
 the Limits Panel or directly in the plot. Multiple plots can be
 synchronized to a single plot.</p>
-<a class="reference internal image-reference" href="_images/limits-panel.png"><img alt="_images/limits-panel.png" class="align-center" src="_images/limits-panel.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="_images/limits-panel.png"><img alt="_images/limits-panel.png" class="align-center" src="_images/limits-panel.png" style="width: 90%;" />
+</a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When the settings in one tab are copied to another and
@@ -586,7 +589,8 @@ the [Ctrl]-key depressed.</p>
 <p>All the open projection panels are displayed as tabs in a single
 window, with the option of copying projection values from one tab to
 the other if the plots are compatible.</p>
-<a class="reference internal image-reference" href="_images/projection-panel.png"><img alt="_images/projection-panel.png" class="align-center" src="_images/projection-panel.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="_images/projection-panel.png"><img alt="_images/projection-panel.png" class="align-center" src="_images/projection-panel.png" style="width: 90%;" />
+</a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The projection panel can also be used to mask and unmask
@@ -604,7 +608,8 @@ used to define the loaded files to be included in the scan. Values
 of the scanned variable are automatically read from the file and
 entered in the box by the corresponding file, where they can be
 edited if necessary.</p>
-<a class="reference internal image-reference" href="_images/scan-panel.png"><img alt="_images/scan-panel.png" class="align-center" src="_images/scan-panel.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="_images/scan-panel.png"><img alt="_images/scan-panel.png" class="align-center" src="_images/scan-panel.png" style="width: 90%;" />
+</a>
 </dd>
 <dt><strong>Show All Limits</strong></dt><dd><p>This opens the limits panel for every open plot window.</p>
 </dd>
@@ -649,9 +654,9 @@ Projection, Fit, and Rotation windows.</p>
 new windows are created, they are dynamically added to this list.</p>
 </dd>
 </dl>
-</div>
-<div class="section" id="script-menu">
-<h3>Script Menu<a class="headerlink" href="#script-menu" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="script-menu">
+<h3>Script Menu<a class="headerlink" href="#script-menu" title="Link to this heading">¶</a></h3>
 <dl>
 <dt><strong>New Script</strong></dt><dd><p>Opens a new script in an editable text window with syntax coloring.
 The Python code can be run within the IPython console at any time
@@ -694,9 +699,9 @@ environment variable <code class="docutils literal notranslate"><span class="pre
 directory located in <code class="docutils literal notranslate"><span class="pre">~/.nexpy/scripts</span></code>.</p>
 </dd>
 </dl>
-</div>
-<div class="section" id="help-menus">
-<h3>Help Menus<a class="headerlink" href="#help-menus" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="help-menus">
+<h3>Help Menus<a class="headerlink" href="#help-menus" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt><strong>Open NeXpy Help Online</strong></dt><dd><p>Opens this documentation in a browser.</p>
 </dd>
@@ -720,15 +725,15 @@ files distributed with NeXpy to be opened.</p>
 scripts distributed with NeXpy to be opened in the Script Editor.</p>
 </dd>
 </dl>
-</div>
-<div class="section" id="other-menus">
-<h3>Other Menus<a class="headerlink" href="#other-menus" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="other-menus">
+<h3>Other Menus<a class="headerlink" href="#other-menus" title="Link to this heading">¶</a></h3>
 <p>The Edit and View Menus consist of menu items provided by the Jupyter Qt
 Console. All these operations act on the shell text.</p>
-</div>
-</div>
-<div class="section" id="adding-nexus-data-to-the-tree">
-<h2>Adding NeXus Data to the Tree<a class="headerlink" href="#adding-nexus-data-to-the-tree" title="Permalink to this headline">¶</a></h2>
+</section>
+</section>
+<section id="adding-nexus-data-to-the-tree">
+<h2>Adding NeXus Data to the Tree<a class="headerlink" href="#adding-nexus-data-to-the-tree" title="Link to this heading">¶</a></h2>
 <p>NXroot groups that are displayed in the tree pane are all children of a
 group of class NXtree, known as ‘tree’. If you create a NeXus group
 dynamically in the IPython shell, it can be added to the tree pane using
@@ -756,9 +761,9 @@ dictionary for an object with the same ID as the added
 NeXus object and so may choose a different name. The
 object in the tree can be renamed.</p>
 </div>
-</div>
-<div class="section" id="plotting-nexus-data">
-<h2>Plotting NeXus Data<a class="headerlink" href="#plotting-nexus-data" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="plotting-nexus-data">
+<h2>Plotting NeXus Data<a class="headerlink" href="#plotting-nexus-data" title="Link to this heading">¶</a></h2>
 <p>NXdata, NXmonitor, and NXlog data can be plotted by selecting a group on
 the tree and choosing “Plot Data” from the Data menu or by
 double-clicking the item on the tree (or right-clicking for over-plots).
@@ -773,7 +778,8 @@ restored by clicking on the Home button in the Options Tab or right-clicking wit
 </div>
 <p><strong>Signal Tab</strong></p>
 <blockquote>
-<div><a class="reference internal image-reference" href="_images/signal-tab.png"><img alt="_images/signal-tab.png" class="align-center" src="_images/signal-tab.png" style="width: 75%;" /></a>
+<div><a class="reference internal image-reference" href="_images/signal-tab.png"><img alt="_images/signal-tab.png" class="align-center" src="_images/signal-tab.png" style="width: 75%;" />
+</a>
 <p>The signal tab contains text boxes and sliders to adjust the
 intensity limits, a checkbox to plot the intensity on a log scale,
 and two dropdown menus to select a color palette and a 2D
@@ -814,7 +820,8 @@ the <cite>smooth</cite> option (see below). The default is 2 pixels.</p>
 </div></blockquote>
 <p><strong>X Tab</strong></p>
 <blockquote>
-<div><a class="reference internal image-reference" href="_images/x-tab.png"><img alt="_images/x-tab.png" class="align-center" src="_images/x-tab.png" style="width: 75%;" /></a>
+<div><a class="reference internal image-reference" href="_images/x-tab.png"><img alt="_images/x-tab.png" class="align-center" src="_images/x-tab.png" style="width: 75%;" />
+</a>
 <p>The x and y-tabs contains text boxes and sliders to adjust the axis
 limits and a dropdown menu to select the axis to be plotted along x
 or y, respectively. The names correspond to the axis names in the
@@ -828,7 +835,8 @@ direction of the sliders.</p>
 </div></blockquote>
 <p><strong>Y Tab</strong></p>
 <blockquote>
-<div><a class="reference internal image-reference" href="_images/y-tab.png"><img alt="_images/y-tab.png" class="align-center" src="_images/y-tab.png" style="width: 75%;" /></a>
+<div><a class="reference internal image-reference" href="_images/y-tab.png"><img alt="_images/y-tab.png" class="align-center" src="_images/y-tab.png" style="width: 75%;" />
+</a>
 <p>The y-tab has three additions to the features in the x-tab:</p>
 <ol class="arabic simple">
 <li><p>Since multiple one-dimensional data sets can be plotted on the
@@ -849,7 +857,8 @@ used for numerical analysis with caution.</p></li>
 </div></blockquote>
 <p><strong>Z Tab</strong></p>
 <blockquote>
-<div><a class="reference internal image-reference" href="_images/z-tab.png"><img alt="_images/z-tab.png" class="align-center" src="_images/z-tab.png" style="width: 90%;" /></a>
+<div><a class="reference internal image-reference" href="_images/z-tab.png"><img alt="_images/z-tab.png" class="align-center" src="_images/z-tab.png" style="width: 90%;" />
+</a>
 <p>If the data rank is three or more, the 2D plot <em>vs</em> x and y is a
 projection along the remaining axes. The z-tab sets the limits for
 those projections. It contains a dropdown menu for selecting the
@@ -898,7 +907,8 @@ frame interval by a factor two.</p>
 </div></blockquote>
 <p><strong>Projection Tab</strong></p>
 <blockquote>
-<div><a class="reference internal image-reference" href="_images/projection-tab.png"><img alt="_images/projection-tab.png" class="align-center" src="_images/projection-tab.png" style="width: 90%;" /></a>
+<div><a class="reference internal image-reference" href="_images/projection-tab.png"><img alt="_images/projection-tab.png" class="align-center" src="_images/projection-tab.png" style="width: 90%;" />
+</a>
 <p>The projection tab allows the Projection, Limits, and Scan panels to
 be opened. The aspect ratio and skew angle can be defined and a new
 plot window opened containing the currently plotted two-dimensional
@@ -913,11 +923,13 @@ dragging along the required line with the Shift key
 depressed. Subsequent cuts will be overplotted in this
 window until it is closed.</p>
 </div>
-<a class="reference internal image-reference" href="_images/rotation-plot.png"><img alt="_images/rotation-plot.png" class="align-center" src="_images/rotation-plot.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="_images/rotation-plot.png"><img alt="_images/rotation-plot.png" class="align-center" src="_images/rotation-plot.png" style="width: 90%;" />
+</a>
 </div></blockquote>
 <p><strong>Options Tab</strong></p>
 <blockquote>
-<div><a class="reference internal image-reference" href="_images/options-tab.png"><img alt="_images/options-tab.png" class="align-center" src="_images/options-tab.png" style="width: 90%;" /></a>
+<div><a class="reference internal image-reference" href="_images/options-tab.png"><img alt="_images/options-tab.png" class="align-center" src="_images/options-tab.png" style="width: 90%;" />
+</a>
 <p>The options tab is based on the standard Matplotlib toolbar, with
 the the addition of extra buttons. From left to right, the buttons
 are:</p>
@@ -999,7 +1011,8 @@ set to the ratio of their units. This can also be set using the ‘Edit
 Parameters’ button on the Options tab.</p>
 </li>
 </ul>
-<a class="reference internal image-reference" href="_images/skewed-axis.png"><img alt="_images/skewed-axis.png" class="align-center" src="_images/skewed-axis.png" style="width: 75%;" /></a>
+<a class="reference internal image-reference" href="_images/skewed-axis.png"><img alt="_images/skewed-axis.png" class="align-center" src="_images/skewed-axis.png" style="width: 75%;" />
+</a>
 <ul>
 <li><p>Set Smoothing Width:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">plotview</span><span class="o">.</span><span class="n">smooth</span> <span class="o">=</span> <span class="o">&lt;</span><span class="n">stddev</span><span class="o">&gt;</span>
@@ -1129,9 +1142,9 @@ window by (a) clicking within the window, (b) using the Window menu, or (c) typi
 <li><p><strong>O</strong> - open dialog to customize plots.</p></li>
 </ul>
 </div></blockquote>
-</div>
-<div class="section" id="configuring-nexpy">
-<h2>Configuring NeXpy<a class="headerlink" href="#configuring-nexpy" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="configuring-nexpy">
+<h2>Configuring NeXpy<a class="headerlink" href="#configuring-nexpy" title="Link to this heading">¶</a></h2>
 <p>When NeXpy if first launched, a private directory is created in the home
 directory, ~/.nexpy/. This is used to store log files, backups, plugins,
 and scripts. A configuration file, ~/.nexpy/config.py, is created to
@@ -1140,9 +1153,9 @@ session.</p>
 <p>By default, the configuration file contains a number of imports,
 including all the functions and classes defined by the nexusformat
 package.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nexpy</span>
-<span class="kn">import</span> <span class="nn">nexusformat.nexus</span> <span class="k">as</span> <span class="nn">nx</span>
-<span class="kn">from</span> <span class="nn">nexusformat.nexus</span> <span class="kn">import</span> <span class="o">*</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">nexpy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nexusformat.nexus</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nexusformat.nexus</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 </pre></div>
 </div>
 <p>This file could also be used to change the default parameters used by
@@ -1151,23 +1164,23 @@ array sizes, file locking, default HDF5 compression, and default string
 encodings. See <a class="reference internal" href="pythonshell.html"><span class="doc">Python Interface to NeXus</span></a> for more details.</p>
 <p>For convenience, the configuration file also imports a number of other
 modules that are commonly used:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">sys</span>
-<span class="kn">import</span> <span class="nn">os</span>
-<span class="kn">import</span> <span class="nn">h5py</span> <span class="k">as</span> <span class="nn">h5</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">numpy.ma</span> <span class="k">as</span> <span class="nn">ma</span>
-<span class="kn">import</span> <span class="nn">scipy</span> <span class="k">as</span> <span class="nn">sp</span>
-<span class="kn">import</span> <span class="nn">matplotlib</span> <span class="k">as</span> <span class="nn">mpl</span>
-<span class="kn">from</span> <span class="nn">matplotlib</span> <span class="kn">import</span> <span class="n">pylab</span><span class="p">,</span> <span class="n">mlab</span><span class="p">,</span> <span class="n">pyplot</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">h5py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">h5</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.ma</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ma</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pylab</span><span class="p">,</span> <span class="n">mlab</span><span class="p">,</span> <span class="n">pyplot</span>
 <span class="n">plt</span> <span class="o">=</span> <span class="n">pyplot</span>
 </pre></div>
 </div>
 <p>If you require a different set of imports or prefer alternative
 abbreviations, edit the configuration file using``Open Startup
 Script…`` in the Script Menu.</p>
-</div>
-<div class="section" id="fitting-nexus-data">
-<h2>Fitting NeXus Data<a class="headerlink" href="#fitting-nexus-data" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="fitting-nexus-data">
+<h2>Fitting NeXus Data<a class="headerlink" href="#fitting-nexus-data" title="Link to this heading">¶</a></h2>
 <p>NeXpy makes it easy to fit one-dimensional data using the
 <a class="reference external" href="https://lmfit.github.io/lmfit-py/">LMFIT package</a>, with a ‘Fit’ button in
 the Y-Tab of every one-dimensional plot.</p>
@@ -1187,7 +1200,8 @@ in the Tree Pane.</p>
 be combined, with the option of fixing or limiting parameters. To help
 in selecting a model, click on the pull-down menu and the model
 description will be displayed as a tooltip when you hover over it.</p>
-<a class="reference internal image-reference" href="_images/nexpy-fits.png"><img alt="_images/nexpy-fits.png" class="align-center" src="_images/nexpy-fits.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="_images/nexpy-fits.png"><img alt="_images/nexpy-fits.png" class="align-center" src="_images/nexpy-fits.png" style="width: 90%;" />
+</a>
 <p>The fit can be plotted, along with the constituent models in the main
 plotting window and the fitting parameters displayed in the Fit Panel.</p>
 <div class="admonition note">
@@ -1197,33 +1211,33 @@ plot. This can be used, for example, to perform piece-wise
 fits of multiple peaks before a final fit that combines them
 all together.</p>
 </div>
-<div class="section" id="initializing-parameters">
-<h3>Initializing Parameters<a class="headerlink" href="#initializing-parameters" title="Permalink to this headline">¶</a></h3>
+<section id="initializing-parameters">
+<h3>Initializing Parameters<a class="headerlink" href="#initializing-parameters" title="Link to this heading">¶</a></h3>
 <p>LMFIT models often define a function to <em>guess</em> initial parameters from
 the data. If multiple peaks are to be fitted, sensible starting
 parameters for each one can be determined by moving the x-limits to
 cover a single peak when adding the peak model. Then, the x-limits can
 be restored before fitting all the peaks together.</p>
-</div>
-<div class="section" id="masking-data">
-<h3>Masking Data<a class="headerlink" href="#masking-data" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="masking-data">
+<h3>Masking Data<a class="headerlink" href="#masking-data" title="Link to this heading">¶</a></h3>
 <p>Data points can be masked so that they are excluded from the fit.
 Individual points can be removed by double-clicking on the point marker.
 A set of x-values can be excluded by right-click dragging over the
 required range and then clicking on ‘Mask Data’. Masks can be cleared by
 clicking on ‘Clear Masks’.</p>
-</div>
-<div class="section" id="modifying-constraints">
-<h3>Modifying Constraints<a class="headerlink" href="#modifying-constraints" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="modifying-constraints">
+<h3>Modifying Constraints<a class="headerlink" href="#modifying-constraints" title="Link to this heading">¶</a></h3>
 <p>Parameters can be fixed or constrained with minimum and maximum limits
 in the Fit Panel. However, LMFIT also allows parameters to be bound to
 the values of one or more other parameters by algebraic expressions.
 These expressions can be defined or modified by clicking on ‘Σ’ button
 at the end of the parameter row. Pull-down menus allow parameters from
 any of the currently added models to be inserted into these expressions.</p>
-</div>
-<div class="section" id="composing-models">
-<h3>Composing Models<a class="headerlink" href="#composing-models" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="composing-models">
+<h3>Composing Models<a class="headerlink" href="#composing-models" title="Link to this heading">¶</a></h3>
 <p>When models are added using the ‘Add Model’ button, they are combined to
 produce a composite model, in which they are added together by default.
 However, LMFIT allows composite models to be combined using different
@@ -1249,9 +1263,9 @@ background to be combined before they are plotted.</p>
 <p class="admonition-title">See also</p>
 <p><a class="reference external" href="https://lmfit.github.io/lmfit-py/model.html#composite-models-adding-or-multiplying-models">LMFIT Composite Models</a></p>
 </div>
-</div>
-<div class="section" id="saving-the-fit">
-<h3>Saving the Fit<a class="headerlink" href="#saving-the-fit" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="saving-the-fit">
+<h3>Saving the Fit<a class="headerlink" href="#saving-the-fit" title="Link to this heading">¶</a></h3>
 <p>The original data, the fitted data, the constituent models, and their
 parameters can all be saved to an NXprocess group in the Tree Pane using
 the ‘Copy Fit’ or ‘Save Fit’ buttons. If the ‘Copy Fit’ button is used,
@@ -1262,18 +1276,18 @@ scratch group, <code class="docutils literal notranslate"><span class="pre">w0</
 a new fit panel for further refinement. If new data is being fitted, a
 <code class="docutils literal notranslate"><span class="pre">Import</span> <span class="pre">Model</span></code> button allows the parameters of an earlier fit to be
 loaded when its corresponding NXprocess group is selected in the tree.</p>
-</div>
-<div class="section" id="closing-the-fit-panel">
-<h3>Closing the Fit Panel<a class="headerlink" href="#closing-the-fit-panel" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="closing-the-fit-panel">
+<h3>Closing the Fit Panel<a class="headerlink" href="#closing-the-fit-panel" title="Link to this heading">¶</a></h3>
 <p>If the Fit Panel was opened by clicking the ‘Fit’ button in Y-Tab, line
 plots of the models and their components are superposed on the existing
 plot window. These line plots will be erased when the corresponding tab
 in the Fit Panel is closed. However, if the ‘Apply’ button is clicked
 before closing the tab, the line plot representing the combined model
 will be preserved until the plot window is closed.</p>
-</div>
-<div class="section" id="defining-a-model">
-<h3>Defining a Model<a class="headerlink" href="#defining-a-model" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="defining-a-model">
+<h3>Defining a Model<a class="headerlink" href="#defining-a-model" title="Link to this heading">¶</a></h3>
 <p>NeXpy makes available any of the models currently supplied by the <a class="reference external" href="https://lmfit.github.io/lmfit-py/builtin_models.html">LMFIT
 package</a>, as
 well as a couple of extra models added to the NeXpy package, the
@@ -1283,12 +1297,12 @@ own model, please refer to the LMFIT documentation for more details.</p>
 models directory in <code class="docutils literal notranslate"><span class="pre">~/.nexpy/models</span></code> (new to v0.12.6). As an example,
 here is the code for the OrderParameterModel that is distributed with
 NeXpy:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span> <span class="nn">lmfit.model</span> <span class="kn">import</span> <span class="n">Model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lmfit.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
 
-<span class="k">class</span> <span class="nc">OrderParameterModel</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
-    <span class="sa">r</span><span class="sd">&quot;&quot;&quot;A model to describe the temperature dependence of an order parameter</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">OrderParameterModel</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""A model to describe the temperature dependence of an order parameter</span>
 <span class="sd">    with three Parameters: ``amplitude``, ``Tc``, and ``beta``.</span>
 
 <span class="sd">    .. math::</span>
@@ -1297,10 +1311,10 @@ NeXpy:</p>
 
 <span class="sd">    where the parameter ``amplitude`` corresponds to :math:`A`, ``Tc`` to</span>
 <span class="sd">    :math:`Tc`, and ``beta`` to :math:`\beta`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 
-        <span class="k">def</span> <span class="nf">op</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">Tc</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">op</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">Tc</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
             <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
             <span class="n">v</span><span class="p">[</span><span class="n">x</span><span class="o">&lt;</span><span class="n">Tc</span><span class="p">]</span> <span class="o">=</span> <span class="n">amplitude</span> <span class="o">*</span> <span class="p">((</span><span class="n">Tc</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">x</span><span class="o">&lt;</span><span class="n">Tc</span><span class="p">])</span><span class="o">/</span> <span class="n">Tc</span><span class="p">)</span><span class="o">**</span><span class="n">beta</span>
             <span class="n">v</span><span class="p">[</span><span class="n">x</span><span class="o">&gt;=</span><span class="n">Tc</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
@@ -1308,8 +1322,8 @@ NeXpy:</p>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">guess</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">negative</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Estimate initial model parameter values from data.&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">guess</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">negative</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Estimate initial model parameter values from data."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">make_params</span><span class="p">(</span><span class="n">amplitude</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">Tc</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.33</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1318,17 +1332,17 @@ NeXpy:</p>
 <p>Prior to v0.12.6, NeXpy defined its own system for
 generating fitting functions. In v2.0.0, this system is no longer supported. Legacy functions should be converted into valid LMFIT models.</p>
 </div>
-</div>
-</div>
-<div class="section" id="importing-nexus-data">
-<h2>Importing NeXus Data<a class="headerlink" href="#importing-nexus-data" title="Permalink to this headline">¶</a></h2>
+</section>
+</section>
+<section id="importing-nexus-data">
+<h2>Importing NeXus Data<a class="headerlink" href="#importing-nexus-data" title="Link to this heading">¶</a></h2>
 <p>NeXpy can import data stored in a number of other formats, including
 SPEC files, TIFF images, and text files, using the <a class="reference external" href="File:Import">File:Import</a> menus. If
 a file format is not currently supported, the user can write their own.
 The following is an example of a module that reads the original format
 and returns NeXus data:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">get_data</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
-    <span class="kn">from</span> <span class="nn">libtiff</span> <span class="kn">import</span> <span class="n">TIFF</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_data</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">libtiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">TIFF</span>
     <span class="n">im</span> <span class="o">=</span> <span class="n">TIFF</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
     <span class="n">z</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">read_image</span><span class="p">()</span>
     <span class="n">y</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -1337,11 +1351,11 @@ and returns NeXus data:</p>
 </pre></div>
 </div>
 <p>This could be run in the shell pane and then added to the tree using:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">nxtree</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">get_data</span><span class="p">(</span><span class="s1">&#39;image.tif&#39;</span><span class="p">))</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">nxtree</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">get_data</span><span class="p">(</span><span class="s1">'image.tif'</span><span class="p">))</span>
 </pre></div>
 </div>
-<div class="section" id="existing-readers">
-<h3>Existing Readers<a class="headerlink" href="#existing-readers" title="Permalink to this headline">¶</a></h3>
+<section id="existing-readers">
+<h3>Existing Readers<a class="headerlink" href="#existing-readers" title="Link to this heading">¶</a></h3>
 <p>NeXpy is currently distributed with readers for the following format:</p>
 <p><strong>SPEC Files</strong></p>
 <p>This reader will read multiple SPEC scans from a single SPEC log file,
@@ -1364,16 +1378,16 @@ prefix followed by an integer defining the stack sequence.</p>
 containing the x and y values, and, optionally, errors. One or more
 header lines can be skipped. A more flexible text importer, allowing the
 selection of data from multiple columns, is under development.</p>
-</div>
-<div class="section" id="defining-a-reader">
-<h3>Defining a Reader<a class="headerlink" href="#defining-a-reader" title="Permalink to this headline">¶</a></h3>
+</section>
+<section id="defining-a-reader">
+<h3>Defining a Reader<a class="headerlink" href="#defining-a-reader" title="Link to this heading">¶</a></h3>
 <p>It is possible to add a reader to the <a class="reference external" href="File:Import">File:Import</a> menu using the
 existing samples as a guide in the nexpy.readers directory. User-defined
 import dialogs can be added to their private readers directory in
 <code class="docutils literal notranslate"><span class="pre">~/.nexpy/readers</span></code> or installed in third-party packages that have the
 <code class="docutils literal notranslate"><span class="pre">nexpy.readers</span></code> entry point defined.</p>
 <p>Here is an example of an import dialog:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="sd">"""</span>
 <span class="sd">Module to read in a TIFF file and convert it to NeXus.</span>
 
 <span class="sd">Each importer needs to layout the GUI buttons necessary for defining</span>
@@ -1383,51 +1397,51 @@ import dialogs can be added to their private readers directory in
 
 <span class="sd">Two GUI elements are provided for convenience:</span>
 
-<span class="sd">    ImportDialog.filebox: Contains a &quot;Choose File&quot; button and a text</span>
+<span class="sd">    ImportDialog.filebox: Contains a "Choose File" button and a text</span>
 <span class="sd">                          box. Both can be used to set the path to the</span>
 <span class="sd">                          imported file. This can be retrieved as</span>
 <span class="sd">                          string using self.get_filename().</span>
-<span class="sd">    ImportDialog.close_buttons: Contains a &quot;Cancel&quot; and &quot;OK&quot; button to</span>
+<span class="sd">    ImportDialog.close_buttons: Contains a "Cancel" and "OK" button to</span>
 <span class="sd">                                close the dialog. This should be</span>
 <span class="sd">                                placed at the bottom of all import</span>
 <span class="sd">                                dialogs.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">nexusformat.nexus</span> <span class="kn">import</span> <span class="o">*</span>
-<span class="kn">from</span> <span class="nn">nexpy.gui.importdialog</span> <span class="kn">import</span> <span class="n">NXImportDialog</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nexusformat.nexus</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nexpy.gui.importdialog</span><span class="w"> </span><span class="kn">import</span> <span class="n">NXImportDialog</span>
 
-<span class="n">filetype</span> <span class="o">=</span> <span class="s2">&quot;TIFF Image&quot;</span> <span class="c1">#Defines the Import Menu label</span>
+<span class="n">filetype</span> <span class="o">=</span> <span class="s2">"TIFF Image"</span> <span class="c1">#Defines the Import Menu label</span>
 
-<span class="k">class</span> <span class="nc">ImportDialog</span><span class="p">(</span><span class="n">NXImportDialog</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Dialog to import a TIFF image&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ImportDialog</span><span class="p">(</span><span class="n">NXImportDialog</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Dialog to import a TIFF image"""</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">set_layout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filebox</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">close_buttons</span><span class="p">())</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Import &quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">filetype</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Import "</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">filetype</span><span class="p">))</span>
 
-    <span class="k">def</span> <span class="nf">get_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="kn">from</span> <span class="nn">libtiff</span> <span class="kn">import</span> <span class="n">TIFF</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">libtiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">TIFF</span>
         <span class="n">im</span> <span class="o">=</span> <span class="n">TIFF</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_filename</span><span class="p">())</span>
-        <span class="n">z</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="n">im</span><span class="o">.</span><span class="n">read_image</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;z&#39;</span><span class="p">)</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="n">im</span><span class="o">.</span><span class="n">read_image</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'z'</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'y'</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">NXfield</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'x'</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">NXentry</span><span class="p">(</span><span class="n">NXdata</span><span class="p">(</span><span class="n">z</span><span class="p">,(</span><span class="n">y</span><span class="p">,</span><span class="n">x</span><span class="p">)))</span>
 </pre></div>
 </div>
-</div>
-</div>
-<div class="section" id="nexpy-plugins">
-<h2>NeXpy Plugins<a class="headerlink" href="#nexpy-plugins" title="Permalink to this headline">¶</a></h2>
+</section>
+</section>
+<section id="nexpy-plugins">
+<h2>NeXpy Plugins<a class="headerlink" href="#nexpy-plugins" title="Link to this heading">¶</a></h2>
 <p>It is possible to customize NeXpy by adding new menus to the main menu
 bar with sub-menus that open GUI dialogs orperform operations that are
 specific to a specialized application.</p>
-<div class="section" id="installing-plugins">
-<h3>Installing Plugins<a class="headerlink" href="#installing-plugins" title="Permalink to this headline">¶</a></h3>
+<section id="installing-plugins">
+<h3>Installing Plugins<a class="headerlink" href="#installing-plugins" title="Link to this heading">¶</a></h3>
 <p>NeXpy plugins are contained within external packages, which are
 installed separately. The package metadata should declare an entry point
 labelled <code class="docutils literal notranslate"><span class="pre">nexpy.plugins</span></code>, which points to the package module
@@ -1448,10 +1462,11 @@ itself.</p>
 plugins to be enabled/disabled, and their order in the menu bar changed.
 Duplicate menu names will not be loaded, but a warning will be added to
 the NeXpy log file.</p>
-<a class="reference internal image-reference" href="_images/manage-plugins.png"><img alt="_images/manage-plugins.png" class="align-center" src="_images/manage-plugins.png" style="width: 60%;" /></a>
-</div>
-<div class="section" id="defining-plugins">
-<h3>Defining Plugins<a class="headerlink" href="#defining-plugins" title="Permalink to this headline">¶</a></h3>
+<a class="reference internal image-reference" href="_images/manage-plugins.png"><img alt="_images/manage-plugins.png" class="align-center" src="_images/manage-plugins.png" style="width: 60%;" />
+</a>
+</section>
+<section id="defining-plugins">
+<h3>Defining Plugins<a class="headerlink" href="#defining-plugins" title="Link to this heading">¶</a></h3>
 <p>The modules that are accessed through the plugin menu should be defined
 as a Python package, <em>i.e.</em>, by creating a sub-directory that contains
 <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code>. This must contain a function, <code class="docutils literal notranslate"><span class="pre">plugin_menu</span></code>, which
@@ -1479,18 +1494,18 @@ the <code class="docutils literal notranslate"><span class="pre">chopper</span><
 </div>
 <p>Here is the <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> file:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">build</span><span class="o">-</span><span class="n">system</span><span class="p">]</span>
-<span class="n">requires</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;setuptools&quot;</span><span class="p">,</span> <span class="s2">&quot;setuptools-scm&quot;</span><span class="p">]</span>
-<span class="n">build</span><span class="o">-</span><span class="n">backend</span> <span class="o">=</span> <span class="s2">&quot;setuptools.build_meta&quot;</span>
+<span class="n">requires</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"setuptools"</span><span class="p">,</span> <span class="s2">"setuptools-scm"</span><span class="p">]</span>
+<span class="n">build</span><span class="o">-</span><span class="n">backend</span> <span class="o">=</span> <span class="s2">"setuptools.build_meta"</span>
 
 <span class="p">[</span><span class="n">project</span><span class="p">]</span>
-<span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;chopper_plugin&quot;</span>
-<span class="n">version</span> <span class="o">=</span> <span class="s2">&quot;1.0.0&quot;</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s2">"chopper_plugin"</span>
+<span class="n">version</span> <span class="o">=</span> <span class="s2">"1.0.0"</span>
 <span class="n">dependencies</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;nexpy&quot;</span>
+    <span class="s2">"nexpy"</span>
 <span class="p">]</span>
 
-<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">&quot;nexpy.plugins&quot;</span><span class="p">]</span>
-<span class="n">chopper</span> <span class="o">=</span> <span class="s2">&quot;chopper:plugin_menu&quot;</span>
+<span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">"nexpy.plugins"</span><span class="p">]</span>
+<span class="n">chopper</span> <span class="o">=</span> <span class="s2">"chopper:plugin_menu"</span>
 </pre></div>
 </div>
 <p>This is sufficient to install the plugin using <code class="docutils literal notranslate"><span class="pre">pip</span></code> and make it
@@ -1500,8 +1515,8 @@ that it points to the sub-directory containing the <code class="docutils literal
 that defines the <code class="docutils literal notranslate"><span class="pre">plugin_menu</span></code> function. For example, if the plugin
 modules are contained within the <code class="docutils literal notranslate"><span class="pre">plugins</span></code> sub-directory of
 <code class="docutils literal notranslate"><span class="pre">mypackage</span></code>, add the following entry point:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">&quot;nexpy.plugins&quot;</span><span class="p">]</span>
-<span class="n">plugin_name</span> <span class="o">=</span> <span class="s2">&quot;mypackage.plugins.plugin_name:plugin_menu&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">project</span><span class="o">.</span><span class="n">entry</span><span class="o">-</span><span class="n">points</span><span class="o">.</span><span class="s2">"nexpy.plugins"</span><span class="p">]</span>
+<span class="n">plugin_name</span> <span class="o">=</span> <span class="s2">"mypackage.plugins.plugin_name:plugin_menu"</span>
 </pre></div>
 </div>
 <div class="admonition seealso">
@@ -1511,13 +1526,13 @@ that do not use a <code class="docutils literal notranslate"><span class="pre">p
 the <a class="reference external" href="https://setuptools.pypa.io/en/latest/userguide/entry_point.html">Setup Tools documentation</a>.</p>
 </div>
 <p>Here is the <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> file, which defines the <code class="docutils literal notranslate"><span class="pre">plugin_menu</span></code> function:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">.</span> <span class="kn">import</span> <span class="n">get_ei</span><span class="p">,</span> <span class="n">convert_qe</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_ei</span><span class="p">,</span> <span class="n">convert_qe</span>
 
-<span class="k">def</span> <span class="nf">plugin_menu</span><span class="p">():</span>
-    <span class="n">menu</span> <span class="o">=</span> <span class="s1">&#39;Chopper&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">plugin_menu</span><span class="p">():</span>
+    <span class="n">menu</span> <span class="o">=</span> <span class="s1">'Chopper'</span>
     <span class="n">actions</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">actions</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">&#39;Get Incident Energy&#39;</span><span class="p">,</span> <span class="n">get_ei</span><span class="o">.</span><span class="n">show_dialog</span><span class="p">))</span>
-    <span class="n">actions</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">&#39;Convert to Q-E&#39;</span><span class="p">,</span> <span class="n">convert_qe</span><span class="o">.</span><span class="n">show_dialog</span><span class="p">))</span>
+    <span class="n">actions</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'Get Incident Energy'</span><span class="p">,</span> <span class="n">get_ei</span><span class="o">.</span><span class="n">show_dialog</span><span class="p">))</span>
+    <span class="n">actions</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'Convert to Q-E'</span><span class="p">,</span> <span class="n">convert_qe</span><span class="o">.</span><span class="n">show_dialog</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">menu</span><span class="p">,</span> <span class="n">actions</span>
 </pre></div>
 </div>
@@ -1540,88 +1555,88 @@ parameters from the PySide text boxes (here, they are decorated with
 <code class="docutils literal notranslate"><span class="pre">&#64;property</span></code>, which means that the function can be called without an
 argument), a couple of buttons to activate different parts of the
 analysis, and finally the functions themselves:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">nexpy.gui.datadialogs</span> <span class="kn">import</span> <span class="n">GridParameters</span><span class="p">,</span> <span class="n">NXDialog</span>
-<span class="kn">from</span> <span class="nn">nexpy.gui.mainwindow</span> <span class="kn">import</span> <span class="n">report_error</span>
-<span class="kn">from</span> <span class="nn">nexusformat.nexus</span> <span class="kn">import</span> <span class="n">NeXusError</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nexpy.gui.datadialogs</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridParameters</span><span class="p">,</span> <span class="n">NXDialog</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nexpy.gui.mainwindow</span><span class="w"> </span><span class="kn">import</span> <span class="n">report_error</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nexusformat.nexus</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeXusError</span>
 
 
-<span class="k">def</span> <span class="nf">show_dialog</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">show_dialog</span><span class="p">(</span><span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">dialog</span> <span class="o">=</span> <span class="n">EnergyDialog</span><span class="p">()</span>
         <span class="n">dialog</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
     <span class="k">except</span> <span class="n">NeXusError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="n">report_error</span><span class="p">(</span><span class="s2">&quot;Getting Incident Energy&quot;</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+        <span class="n">report_error</span><span class="p">(</span><span class="s2">"Getting Incident Energy"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 
 
-<span class="k">class</span> <span class="nc">EnergyDialog</span><span class="p">(</span><span class="n">NXDialog</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">EnergyDialog</span><span class="p">(</span><span class="n">NXDialog</span><span class="p">):</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 
         <span class="nb">super</span><span class="p">(</span><span class="n">EnergyDialog</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">select_entry</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span> <span class="o">=</span> <span class="n">GridParameters</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;m1&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;monitor1/distance&#39;</span><span class="p">],</span>
-                            <span class="s1">&#39;Monitor 1 Distance&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;m2&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;monitor2/distance&#39;</span><span class="p">],</span>
-                            <span class="s1">&#39;Monitor 2 Distance&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;Ei&#39;</span><span class="p">,</span>
-                            <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;instrument/monochromator/energy&#39;</span><span class="p">],</span>
-                            <span class="s1">&#39;Incident Energy&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">&#39;mod&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;instrument/source/distance&#39;</span><span class="p">],</span>
-                            <span class="s1">&#39;Moderator Distance&#39;</span><span class="p">)</span>
-        <span class="n">action_buttons</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">action_buttons</span><span class="p">((</span><span class="s1">&#39;Get Ei&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_ei</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'m1'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">'monitor1/distance'</span><span class="p">],</span>
+                            <span class="s1">'Monitor 1 Distance'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'m2'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">'monitor2/distance'</span><span class="p">],</span>
+                            <span class="s1">'Monitor 2 Distance'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'Ei'</span><span class="p">,</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">'instrument/monochromator/energy'</span><span class="p">],</span>
+                            <span class="s1">'Incident Energy'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s1">'mod'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">'instrument/source/distance'</span><span class="p">],</span>
+                            <span class="s1">'Moderator Distance'</span><span class="p">)</span>
+        <span class="n">action_buttons</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">action_buttons</span><span class="p">((</span><span class="s1">'Get Ei'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_ei</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">set_layout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">entry_layout</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">grid</span><span class="p">(),</span>
                         <span class="n">action_buttons</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">close_buttons</span><span class="p">(</span><span class="n">save</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Get Incident Energy&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Get Incident Energy'</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">m1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;monitor1&#39;</span><span class="p">]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">m2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;monitor2&#39;</span><span class="p">]</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">m1_distance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">&#39;m1&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">moderator_distance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">m1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">'monitor1'</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">m2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">entry</span><span class="p">[</span><span class="s1">'monitor2'</span><span class="p">]</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">m2_distance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">&#39;m2&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">moderator_distance</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">m1_distance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">'m1'</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">moderator_distance</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">Ei</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">&#39;Ei&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">m2_distance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">'m2'</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">moderator_distance</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">moderator_distance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">&#39;mod&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">Ei</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">'Ei'</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 
-    <span class="k">def</span> <span class="nf">get_ei</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">moderator_distance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">'mod'</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_ei</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">t</span> <span class="o">=</span> <span class="mf">2286.26</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">m1_distance</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Ei</span><span class="p">)</span>
         <span class="n">m1_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">m1</span><span class="p">[</span><span class="n">t</span><span class="o">-</span><span class="mf">200.0</span><span class="p">:</span><span class="n">t</span><span class="o">+</span><span class="mf">200.0</span><span class="p">]</span><span class="o">.</span><span class="n">moment</span><span class="p">()</span>
         <span class="n">t</span> <span class="o">=</span> <span class="mf">2286.26</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">m2_distance</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Ei</span><span class="p">)</span>
         <span class="n">m2_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">m2</span><span class="p">[</span><span class="n">t</span><span class="o">-</span><span class="mf">200.0</span><span class="p">:</span><span class="n">t</span><span class="o">+</span><span class="mf">200.0</span><span class="p">]</span><span class="o">.</span><span class="n">moment</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">&#39;Ei&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2286.26</span> <span class="o">*</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">'Ei'</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="p">(</span><span class="mf">2286.26</span> <span class="o">*</span>
                                        <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">m2_distance</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">m1_distance</span><span class="p">)</span> <span class="o">/</span>
                                        <span class="p">(</span><span class="n">m2_time</span> <span class="o">-</span> <span class="n">m1_time</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
 
-    <span class="k">def</span> <span class="nf">accept</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">accept</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">&#39;Ei&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="s1">'Ei'</span><span class="p">]</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
         <span class="k">except</span> <span class="n">NeXusError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-            <span class="n">report_error</span><span class="p">(</span><span class="s2">&quot;Getting Incident Energy&quot;</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+            <span class="n">report_error</span><span class="p">(</span><span class="s2">"Getting Incident Energy"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">EnergyDialog</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-</div>
-</div>
+</section>
+</section>
+</section>
 
 
             <div class="clearer"></div>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -1683,7 +1698,7 @@ analysis, and finally the functions themselves:</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
@@ -1691,13 +1706,13 @@ analysis, and finally the functions themselves:</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
-<script>$('#searchbox').show(0);</script>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -1717,8 +1732,8 @@ analysis, and finally the functions themselves:</p>
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright Modified BSD License.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.5.0.
+    &#169; Copyright Modified BSD License.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
   </body>
 </html>

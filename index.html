@@ -1,23 +1,22 @@
-
 <!DOCTYPE html>
 
-<html>
+<html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <title>NeXpy: A Python GUI to analyze NeXus data &#8212; NeXpy 2.2.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css" />
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/doctools.js"></script>
-    <link rel="shortcut icon" href="_static/favicon.ico"/>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=34905f61" />
+    <script src="_static/documentation_options.js?v=b21de401"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Installation" href="includeme.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -40,28 +39,33 @@
           <div class="body" role="main">
             
   <img alt="_images/nexpy-logo.png" src="_images/nexpy-logo.png" />
-<div class="section" id="nexpy-a-python-gui-to-analyze-nexus-data">
-<h1>NeXpy: A Python GUI to analyze NeXus data<a class="headerlink" href="#nexpy-a-python-gui-to-analyze-nexus-data" title="Permalink to this headline">¶</a></h1>
+<section id="nexpy-a-python-gui-to-analyze-nexus-data">
+<h1>NeXpy: A Python GUI to analyze NeXus data<a class="headerlink" href="#nexpy-a-python-gui-to-analyze-nexus-data" title="Link to this heading">¶</a></h1>
 <p>NeXpy provides a high-level Python interface to HDF5 files,
 particularly those stored as <a class="reference external" href="http://www.nexusformat.org/">NeXus data</a>, within a simple GUI. It is designed to
 provide an intuitive interactive toolbox allowing users both to access
 existing NeXus files and to create new NeXus-conforming data structures
 without expert knowledge of the file format.</p>
-<a class="reference internal image-reference" href="_images/scan-panel.png"><img alt="_images/scan-panel.png" class="align-center" src="_images/scan-panel.png" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="_images/scan-panel.png"><img alt="_images/scan-panel.png" class="align-center" src="_images/scan-panel.png" style="width: 90%;" />
+</a>
 <p>This documentation describes two packages.</p>
 <dl>
 <dt><strong>NeXpy</strong></dt><dd><p><a class="reference external" href="https://github.com/nexpy/nexpy">NeXpy</a> provides the GUI
 interface for loading, inspecting, plotting, and manipulating NeXus
 data, with an embedded IPython shell and script editor.</p>
-<a class="reference external image-reference" href="https://pypi.python.org/pypi/nexpy"><img alt="https://img.shields.io/pypi/v/nexpy.svg" src="https://img.shields.io/pypi/v/nexpy.svg" /></a>
-<a class="reference external image-reference" href="https://anaconda.org/conda-forge/nexpy"><img alt="https://img.shields.io/conda/vn/conda-forge/nexpy" src="https://img.shields.io/conda/vn/conda-forge/nexpy" /></a>
+<a class="reference external image-reference" href="https://pypi.python.org/pypi/nexpy"><img alt="https://img.shields.io/pypi/v/nexpy.svg" src="https://img.shields.io/pypi/v/nexpy.svg" />
+</a>
+<a class="reference external image-reference" href="https://anaconda.org/conda-forge/nexpy"><img alt="https://img.shields.io/conda/vn/conda-forge/nexpy" src="https://img.shields.io/conda/vn/conda-forge/nexpy" />
+</a>
 </dd>
 <dt><strong>nexusformat</strong></dt><dd><p>The API for reading, modifying, and writing NeXus data is provided by
 the <a class="reference external" href="https://github.com/nexpy/nexusformat">nexusformat</a> package,
 which utilizes <a class="reference external" href="http://www.h5py.org/">h5py</a> for loading and saving
 the data in HDF5 files.</p>
-<a class="reference external image-reference" href="https://pypi.python.org/pypi/nexusformat"><img alt="https://img.shields.io/pypi/v/nexusformat.svg" src="https://img.shields.io/pypi/v/nexusformat.svg" /></a>
-<a class="reference external image-reference" href="https://anaconda.org/conda-forge/nexusformat"><img alt="https://img.shields.io/conda/vn/conda-forge/nexusformat" src="https://img.shields.io/conda/vn/conda-forge/nexusformat" /></a>
+<a class="reference external image-reference" href="https://pypi.python.org/pypi/nexusformat"><img alt="https://img.shields.io/pypi/v/nexusformat.svg" src="https://img.shields.io/pypi/v/nexusformat.svg" />
+</a>
+<a class="reference external image-reference" href="https://anaconda.org/conda-forge/nexusformat"><img alt="https://img.shields.io/conda/vn/conda-forge/nexusformat" src="https://img.shields.io/conda/vn/conda-forge/nexusformat" />
+</a>
 </dd>
 </dl>
 <hr class="docutils" />
@@ -123,22 +127,22 @@ the data in HDF5 files.</p>
 </li>
 </ul>
 </div>
-</div>
-<div class="section" id="indices-and-tables">
-<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Permalink to this headline">¶</a></h1>
+</section>
+<section id="indices-and-tables">
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
 <li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
 <li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
 </ul>
-</div>
+</section>
 
 
             <div class="clearer"></div>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="#">Table of Contents</a></h3>
@@ -160,7 +164,7 @@ the data in HDF5 files.</p>
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
@@ -168,13 +172,13 @@ the data in HDF5 files.</p>
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
-<script>$('#searchbox').show(0);</script>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -191,8 +195,8 @@ the data in HDF5 files.</p>
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright Modified BSD License.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.5.0.
+    &#169; Copyright Modified BSD License.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
   </body>
 </html>

@@ -1,24 +1,23 @@
-
 <!DOCTYPE html>
 
-<html>
+<html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <title>NeXpy Example Files &#8212; NeXpy 2.2.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css" />
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/doctools.js"></script>
-    <link rel="shortcut icon" href="_static/favicon.ico"/>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css?v=34905f61" />
+    <script src="_static/documentation_options.js?v=b21de401"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="NeXus Tree API Modules" href="treeapi.html" />
     <link rel="prev" title="Adding a File Importer" href="readers.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -43,21 +42,16 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <div class="section" id="nexpy-example-files">
-<h1>NeXpy Example Files<a class="headerlink" href="#nexpy-example-files" title="Permalink to this headline">¶</a></h1>
+  <section id="nexpy-example-files">
+<h1>NeXpy Example Files<a class="headerlink" href="#nexpy-example-files" title="Link to this heading">¶</a></h1>
 <p>The following files are included in the NeXpy distribution and may be
 accessed from the Help menu or downloaded from the <a class="reference external" href="https://github.com/nexpy/nexpy/tree/main/src/nexpy/examples">Github repository</a>.</p>
-<div class="section" id="example-data">
-<h2>Example data<a class="headerlink" href="#example-data" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="about-these-example-data-files">
-<h3>About these example data files<a class="headerlink" href="#about-these-example-data-files" title="Permalink to this headline">¶</a></h3>
+<section id="example-data">
+<h2>Example data<a class="headerlink" href="#example-data" title="Link to this heading">¶</a></h2>
+<section id="about-these-example-data-files">
+<h3>About these example data files<a class="headerlink" href="#about-these-example-data-files" title="Link to this heading">¶</a></h3>
 <p>These files are examples of data files that may be read by <strong>NeXpy</strong>.</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 29%" />
-<col style="width: 16%" />
-<col style="width: 56%" />
-</colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>file</p></th>
 <th class="head"><p>type</p></th>
@@ -76,12 +70,12 @@ spectrometer</p></td>
 </tr>
 </tbody>
 </table>
-</div>
-</div>
-<div class="section" id="example-plugins">
-<h2>Example plugins<a class="headerlink" href="#example-plugins" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="about-the-example-plugin">
-<h3>About the example plugin<a class="headerlink" href="#about-the-example-plugin" title="Permalink to this headline">¶</a></h3>
+</section>
+</section>
+<section id="example-plugins">
+<h2>Example plugins<a class="headerlink" href="#example-plugins" title="Link to this heading">¶</a></h2>
+<section id="about-the-example-plugin">
+<h3>About the example plugin<a class="headerlink" href="#about-the-example-plugin" title="Link to this heading">¶</a></h3>
 <p>This contains an example of a package, <code class="docutils literal notranslate"><span class="pre">chopper_plugin</span></code> that provides
 a plugin menu to NeXpy. The entire directory can be copied to another
 location to form the template of another plugin, which should be given a
@@ -115,12 +109,12 @@ calibrated energy can be saved to the NXmonochromator group.</p>
 energy transfer. After choosing Q and energy bin sizes, the converted
 data can be plotted and/or saved as a new NXdata group within the NeXus
 root.</p>
-</div>
-</div>
-<div class="section" id="example-scripts">
-<h2>Example scripts<a class="headerlink" href="#example-scripts" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="about-these-example-scripts">
-<h3>About these example scripts<a class="headerlink" href="#about-these-example-scripts" title="Permalink to this headline">¶</a></h3>
+</section>
+</section>
+<section id="example-scripts">
+<h2>Example scripts<a class="headerlink" href="#example-scripts" title="Link to this heading">¶</a></h2>
+<section id="about-these-example-scripts">
+<h3>About these example scripts<a class="headerlink" href="#about-these-example-scripts" title="Link to this heading">¶</a></h3>
 <p>These files are examples of scripts that can be run from the script editor
 within NeXpy. If they are copied to ~/.nexpy/scripts, they can be opened
 directly from the Scripts Menu.</p>
@@ -130,16 +124,16 @@ of NumPy arrays. A similar example is given in the NeXpy documentation.</p>
 <p><strong>chopper_plot.py</strong></p>
 <p>A script to plot a sequence of cuts, displaced along the y-axis. It assumes
 that <code class="docutils literal notranslate"><span class="pre">chopper.nxs</span></code>, which is one of the example files, has been loaded.</p>
-</div>
-</div>
-</div>
+</section>
+</section>
+</section>
 
 
             <div class="clearer"></div>
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -179,7 +173,7 @@ that <code class="docutils literal notranslate"><span class="pre">chopper.nxs</s
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<div id="searchbox" style="display: none" role="search">
+<search id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
@@ -187,13 +181,13 @@ that <code class="docutils literal notranslate"><span class="pre">chopper.nxs</s
       <input type="submit" value="Go" />
     </form>
     </div>
-</div>
-<script>$('#searchbox').show(0);</script>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
+    <div class="related" role="navigation" aria-label="Related">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -213,8 +207,8 @@ that <code class="docutils literal notranslate"><span class="pre">chopper.nxs</s
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-        &#169; Copyright Modified BSD License.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 4.5.0.
+    &#169; Copyright Modified BSD License.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     </div>
   </body>
 </html>
