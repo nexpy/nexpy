@@ -412,6 +412,16 @@ temperature value. After creating the virtual field by combining all six
 files, the resulting signal has a shape of (6, 1000, 1000). The
 resulting NXdata group has ``temperature`` as an additional axis.
 
+By default, the paths of the source files are stored as absolute paths.
+If the consolidated data will be saved in a file that is moved together
+with the source files, use the ``relative_to`` argument, which is the
+name of the file that will hold the consolidated data (or a ``Path`` or
+NXroot object). A source on a different drive, which has no relative path, remains
+absolute.
+
+ >>> scan_data = nxconsolidate(scan_files, data_path, scan_path,
+ >>>                           relative_to='scan.nxs')
+
  >>> scan_files = [f'scan_{T}K.nxs' for T in range(50, 300, 50)]
  >>> data_path = '/entry/data'
  >>> scan_path = '/entry/sample/temperature'
@@ -1172,7 +1182,8 @@ Python.
 
 * ``nxlint``:
     Checks NXDL application definition files for structural errors, such
-    as violations of the NXDL schema. This is useful when developing new
+    as violations of the NXDL schema, and for groups that are not allowed
+    by the NeXus base classes. This is useful when developing new
     application definitions.
 
 The options of each script are described in :ref:`Command-Line Scripts`.
@@ -1545,15 +1556,23 @@ nxlint
 detects common authoring errors, such as ``field`` elements nested within
 other ``field`` elements, and, if the ``nxdl.xsd`` schema file is present
 in the definitions directory, validates the files against the NXDL
-schema. It is intended for anyone writing or modifying application
-definitions.
+schema. If no errors are found, it also checks each group of the
+definition, including those inherited through ``extends``, against the
+base class of the group that contains it, reporting groups that the base
+class does not allow, fixed-name groups with the wrong class, and
+classes with no NXDL file. These are warnings for definitions in the
+``applications`` directory and errors for any other definition. Base
+classes in the ``contributed_definitions`` directory are also linted,
+with a warning that they are contributed. It is intended for anyone
+writing or modifying application definitions.
 
 .. code-block::
 
     usage: nxlint [-h] [-d DEFINITIONS] [-i] [-w] [-e] [-v]
                   filename [filename ...]
 
-    Check NXDL application definition files for structural errors.
+    Check NXDL application definition files for structural errors and
+    for groups that are not allowed by the NeXus base classes.
 
     positional arguments:
       filename              NXDL file(s) to lint

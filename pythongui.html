@@ -332,8 +332,12 @@ can be compared with its actual contents.</p>
 <dt><strong>Lint Base Class</strong></dt><dd><p>Checks the NXDL file that defines the base class of the selected
 group, rather than the group itself, for structural errors. The
 file is taken from the <code class="docutils literal notranslate"><span class="pre">base_classes</span></code> subdirectory of the
-current definitions directory. This is mainly of use to those
-who are developing or modifying base class definitions.</p>
+current definitions directory or, for the contributed base
+classes, from the
+<code class="docutils literal notranslate"><span class="pre">contributed_definitions</span></code> subdirectory, in which case a
+warning is added that the base class is a contributed one. This
+is mainly of use to those who are developing or modifying base
+class definitions.</p>
 </dd>
 <dt><strong>Validate Entry</strong></dt><dd><p>Only displayed if the selected group is an NXentry, NXsubentry,
 or NXroot group (in which case the first NXentry is used).
@@ -345,17 +349,31 @@ is selected automatically.</p>
 </dl>
 <p>For NXentry, NXsubentry, and NXroot groups, an <strong>Application
 Definition</strong> file selector is also displayed, allowing a different
-application definition to be chosen. Next to it, the <strong>Lint</strong> button
-checks the selected application definition’s NXDL file for
-structural errors. It is only enabled if the application definition
-file can be found in the definitions directory (in either the
+application definition to be chosen. Next to it, the <strong>Inspect</strong> and
+<strong>Lint</strong> buttons act on the selected application definition’s NXDL
+file. They are only enabled if the application definition file can
+be found in the definitions directory (in either the
 <code class="docutils literal notranslate"><span class="pre">applications</span></code> or <code class="docutils literal notranslate"><span class="pre">contributed_definitions</span></code> subdirectory) or has
-been selected explicitly. If no errors are found, a message to that
-effect is displayed.</p>
+been selected explicitly.</p>
+<dl class="simple">
+<dt><strong>Inspect</strong></dt><dd><p>Displays the NXDL file of the application definition in the text
+window.</p>
+</dd>
+<dt><strong>Lint</strong></dt><dd><p>Checks the NXDL file for structural errors. If none are found,
+each group in the definition, including those inherited through
+<code class="docutils literal notranslate"><span class="pre">extends</span></code>, is also checked against the base class of the group
+that contains it. Groups that the parent base class does not
+allow, fixed-name groups with the wrong class, and classes with
+no NXDL file are reported. These are given as warnings for a
+definition in the <code class="docutils literal notranslate"><span class="pre">applications</span></code> subdirectory and as errors
+for any other definition. If no problems are found, a message to
+that effect is displayed.</p>
+</dd>
+</dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Linting requires NeXpy to be installed with nexusformat
-v2.1.0 or later. For help in interpreting the linting
+<p>Inspecting and linting require NeXpy to be installed with
+nexusformat v2.2.0 or later. For help in interpreting the linting
 messages, consult the <a class="reference external" href="https://manual.nexusformat.org/nxdl.html">NXDL reference</a>.</p>
 </div>
 </dd>
@@ -492,7 +510,9 @@ which are stored in <code class="docutils literal notranslate"><span class="pre"
 <code class="docutils literal notranslate"><span class="pre">~/.nexpy/nexpy.log.1</span></code>, <em>etc</em>., records operations on the tree
 items, as well as comprehensive tracebacks of exceptions in both the
 GUI and the IPython shell. Only one-line summaries are displayed in
-the shell to improve readability.</p>
+the shell to improve readability. Errors reported to the user in a
+message box are also logged, with only the message of an expected
+NeXus error but the full traceback of any other exception.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The log files contain ANSI markup to colorize the text,

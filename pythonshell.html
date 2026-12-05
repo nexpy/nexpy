@@ -483,6 +483,16 @@ signal of shape (1000, 1000) and a scalar field containing the
 temperature value. After creating the virtual field by combining all six
 files, the resulting signal has a shape of (6, 1000, 1000). The
 resulting NXdata group has <code class="docutils literal notranslate"><span class="pre">temperature</span></code> as an additional axis.</p>
+<p>By default, the paths of the source files are stored as absolute paths.
+If the consolidated data will be saved in a file that is moved together
+with the source files, use the <code class="docutils literal notranslate"><span class="pre">relative_to</span></code> argument, which is the
+name of the file that will hold the consolidated data (or a <code class="docutils literal notranslate"><span class="pre">Path</span></code> or
+NXroot object). A source on a different drive, which has no relative path, remains
+absolute.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">scan_data</span> <span class="o">=</span> <span class="n">nxconsolidate</span><span class="p">(</span><span class="n">scan_files</span><span class="p">,</span> <span class="n">data_path</span><span class="p">,</span> <span class="n">scan_path</span><span class="p">,</span>
+<span class="gp">&gt;&gt;&gt; </span>                          <span class="n">relative_to</span><span class="o">=</span><span class="s1">&#39;scan.nxs&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">scan_files</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;scan_</span><span class="si">{T}</span><span class="s1">K.nxs&#39;</span> <span class="k">for</span> <span class="n">T</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">50</span><span class="p">)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">data_path</span> <span class="o">=</span> <span class="s1">&#39;/entry/data&#39;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">scan_path</span> <span class="o">=</span> <span class="s1">&#39;/entry/sample/temperature&#39;</span>
@@ -1307,7 +1317,8 @@ either read from the file or specified explicitly.</p>
 </li>
 <li><dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">nxlint</span></code>:</dt><dd><p>Checks NXDL application definition files for structural errors, such
-as violations of the NXDL schema. This is useful when developing new
+as violations of the NXDL schema, and for groups that are not allowed
+by the NeXus base classes. This is useful when developing new
 application definitions.</p>
 </dd>
 </dl>
@@ -1706,12 +1717,20 @@ itself checked for structural errors before validation (see <code class="docutil
 detects common authoring errors, such as <code class="docutils literal notranslate"><span class="pre">field</span></code> elements nested within
 other <code class="docutils literal notranslate"><span class="pre">field</span></code> elements, and, if the <code class="docutils literal notranslate"><span class="pre">nxdl.xsd</span></code> schema file is present
 in the definitions directory, validates the files against the NXDL
-schema. It is intended for anyone writing or modifying application
-definitions.</p>
+schema. If no errors are found, it also checks each group of the
+definition, including those inherited through <code class="docutils literal notranslate"><span class="pre">extends</span></code>, against the
+base class of the group that contains it, reporting groups that the base
+class does not allow, fixed-name groups with the wrong class, and
+classes with no NXDL file. These are warnings for definitions in the
+<code class="docutils literal notranslate"><span class="pre">applications</span></code> directory and errors for any other definition. Base
+classes in the <code class="docutils literal notranslate"><span class="pre">contributed_definitions</span></code> directory are also linted,
+with a warning that they are contributed. It is intended for anyone
+writing or modifying application definitions.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">nxlint</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">d</span> <span class="n">DEFINITIONS</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">i</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">w</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">e</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">v</span><span class="p">]</span>
               <span class="n">filename</span> <span class="p">[</span><span class="n">filename</span> <span class="o">...</span><span class="p">]</span>
 
-<span class="n">Check</span> <span class="n">NXDL</span> <span class="n">application</span> <span class="n">definition</span> <span class="n">files</span> <span class="k">for</span> <span class="n">structural</span> <span class="n">errors</span><span class="o">.</span>
+<span class="n">Check</span> <span class="n">NXDL</span> <span class="n">application</span> <span class="n">definition</span> <span class="n">files</span> <span class="k">for</span> <span class="n">structural</span> <span class="n">errors</span> <span class="ow">and</span>
+<span class="k">for</span> <span class="n">groups</span> <span class="n">that</span> <span class="n">are</span> <span class="ow">not</span> <span class="n">allowed</span> <span class="n">by</span> <span class="n">the</span> <span class="n">NeXus</span> <span class="n">base</span> <span class="n">classes</span><span class="o">.</span>
 
 <span class="n">positional</span> <span class="n">arguments</span><span class="p">:</span>
   <span class="n">filename</span>              <span class="n">NXDL</span> <span class="n">file</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="n">to</span> <span class="n">lint</span>
