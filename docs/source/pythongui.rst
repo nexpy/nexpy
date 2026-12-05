@@ -1204,25 +1204,13 @@ appropriate for modeling quasielastic neutron scattering.
 A 'Compose Model' button allows the algebraic expression combining the
 currently added models to be edited.
 
-The expression can also contain the function ``convolve(model, kernel)``,
-which convolves a model with another model, such as a Gaussian or
-Lorentzian representing the instrumental resolution. For example,
-``convolve(Lorentzian_1 + Linear_2, Gaussian_3)`` convolves the sum of
-the first two models with the third. The kernel is normalized and
-re-centered on its peak, so its 'amplitude' and 'center' parameters have
-no effect. They are therefore fixed automatically at 1 and 0 whenever a
-model is used as a kernel, and only the parameters defining its shape
-are meaningful. The convolution is calculated on an internal grid that is
-finer than the data, so the data do not have to be uniformly spaced.
-
-Models that define a set of lines, such as the transitions of a
-crystal-field model whose Gaussian width ('sigma') is fixed at 0, and
-peaks that are narrower than the internal grid, are convolved
-analytically, by placing the kernel directly on each line. A model cannot
-appear both on its own and as a kernel in the same expression, since
-their parameters would have the same names. Use a second copy of the
-model, with its shape parameters tied to those of the first by
-expressions, instead.
+The expression can also contain the function ``convolve(model,
+kernel)``, which convolves a model with another model, such as a
+Gaussian or Lorentzian representing the instrumental resolution. For
+example, ``convolve(Lorentzian_1 + Linear_2, Gaussian_3)`` convolves the
+sum of the first two models with the third. The 'amplitude' and 'center'
+parameters are fixed automatically at 1 and 0 whenever a model is used
+as a kernel, and only the parameters defining its shape are meaningful.
 
 It is also possible to combine a subset of models when plotting the
 fitted models, by selecting 'Composite Model' before clicking 'Plot
