@@ -312,8 +312,12 @@ Data Menu
         Checks the NXDL file that defines the base class of the selected
         group, rather than the group itself, for structural errors. The
         file is taken from the ``base_classes`` subdirectory of the
-        current definitions directory. This is mainly of use to those
-        who are developing or modifying base class definitions.
+        current definitions directory or, for the contributed base
+        classes, from the
+        ``contributed_definitions`` subdirectory, in which case a
+        warning is added that the base class is a contributed one. This
+        is mainly of use to those who are developing or modifying base
+        class definitions.
 
     **Validate Entry**
         Only displayed if the selected group is an NXentry, NXsubentry,
@@ -325,16 +329,30 @@ Data Menu
 
     For NXentry, NXsubentry, and NXroot groups, an **Application
     Definition** file selector is also displayed, allowing a different
-    application definition to be chosen. Next to it, the **Lint** button
-    checks the selected application definition's NXDL file for
-    structural errors. It is only enabled if the application definition
-    file can be found in the definitions directory (in either the
+    application definition to be chosen. Next to it, the **Inspect** and
+    **Lint** buttons act on the selected application definition's NXDL
+    file. They are only enabled if the application definition file can
+    be found in the definitions directory (in either the
     ``applications`` or ``contributed_definitions`` subdirectory) or has
-    been selected explicitly. If no errors are found, a message to that
-    effect is displayed.
+    been selected explicitly.
 
-    .. note:: Linting requires NeXpy to be installed with nexusformat
-              v2.1.0 or later. For help in interpreting the linting
+    **Inspect**
+        Displays the NXDL file of the application definition in the text
+        window.
+
+    **Lint**
+        Checks the NXDL file for structural errors. If none are found,
+        each group in the definition, including those inherited through
+        ``extends``, is also checked against the base class of the group
+        that contains it. Groups that the parent base class does not
+        allow, fixed-name groups with the wrong class, and classes with
+        no NXDL file are reported. These are given as warnings for a
+        definition in the ``applications`` subdirectory and as errors
+        for any other definition. If no problems are found, a message to
+        that effect is displayed.
+
+    .. note:: Inspecting and linting require NeXpy to be installed with
+              nexusformat v2.2.0 or later. For help in interpreting the linting
               messages, consult the `NXDL reference
               <https://manual.nexusformat.org/nxdl.html>`_.
 
@@ -463,7 +481,9 @@ Window Menu
     ``~/.nexpy/nexpy.log.1``, *etc*., records operations on the tree
     items, as well as comprehensive tracebacks of exceptions in both the
     GUI and the IPython shell. Only one-line summaries are displayed in
-    the shell to improve readability.
+    the shell to improve readability. Errors reported to the user in a
+    message box are also logged, with only the message of an expected
+    NeXus error but the full traceback of any other exception.
 
     .. note:: The log files contain ANSI markup to colorize the text,
               which can be rendered in the terminal using ``less -r``.
@@ -1203,6 +1223,14 @@ appropriate for modeling quasielastic neutron scattering.
 
 A 'Compose Model' button allows the algebraic expression combining the
 currently added models to be edited.
+
+The expression can also contain the function ``convolve(model,
+kernel)``, which convolves a model with another model, such as a
+Gaussian or Lorentzian representing the instrumental resolution. For
+example, ``convolve(Lorentzian_1 + Linear_2, Gaussian_3)`` convolves the
+sum of the first two models with the third. The 'amplitude' and 'center'
+parameters are fixed automatically at 1 and 0 whenever a model is used
+as a kernel, and only the parameters defining its shape are meaningful.
 
 It is also possible to combine a subset of models when plotting the
 fitted models, by selecting 'Composite Model' before clicking 'Plot
