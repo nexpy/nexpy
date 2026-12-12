@@ -145,8 +145,41 @@ def display_message(message, information=None, width=None):
     return message_box.exec()
 
 
+class _ExceptionDisplay(QtCore.QObject):
+    """Relay exception messages to the main thread for display.
+
+    The object lives in the main thread, so a signal emitted from any
+    other thread is delivered to the slot in the main thread through a
+    queued connection. Qt widgets, such as the message box, can only be
+    created in the main thread.
+    """
+    show = QtCore.Signal(str, str)
+
+    def __init__(self):
+        super().__init__()
+        self.show.connect(self.display, QtCore.Qt.QueuedConnection)
+
+    @QtCore.Slot(str, str)
+    def display(self, message, information):
+        message_box = QtWidgets.QMessageBox()
+        message_box.setText(message)
+        message_box.setInformativeText(convertHTML(information))
+        message_box.setIcon(QtWidgets.QMessageBox.Warning)
+        layout = message_box.layout()
+        layout.setColumnMinimumWidth(layout.columnCount()-1, 600)
+        message_box.exec()
+
+
+_exception_display = None
+
+
 def report_exception(*args):
-    """Display and log an uncaught exception with its traceback"""
+    """Display and log an uncaught exception with its traceback.
+
+    If the exception is raised outside the main thread, the message box
+    is displayed asynchronously in the main thread.
+    """
+    global _exception_display
     if len(args) == 3:
         error_type, error, traceback = args[:3]
     elif len(args) == 1:
@@ -155,6 +188,13 @@ def report_exception(*args):
     message = ''.join(tb.format_exception_only(error_type, error))
     information = format_traceback(error_type, error, traceback)
     logging.error('Exception in GUI event loop\n'+information+'\n')
+    app = QtWidgets.QApplication.instance()
+    if app is not None and QtCore.QThread.currentThread() != app.thread():
+        if _exception_display is None:
+            _exception_display = _ExceptionDisplay()
+            _exception_display.moveToThread(app.thread())
+        _exception_display.show.emit(message, information)
+        return
     message_box = QtWidgets.QMessageBox()
     message_box.setText(message)
     message_box.setInformativeText(convertHTML(information))
