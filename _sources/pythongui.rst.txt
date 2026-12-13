@@ -675,6 +675,26 @@ Script Menu
 
 Help Menus
 ^^^^^^^^^^
+**Open NeXus Manual Online**
+    Opens the `online NeXus manual <https://manual.nexusformat.org>`__.
+
+**Open NeXus Base Classes Definitions Online**
+    Opens online `documentation on the current NeXus base classes
+    <https://manual.nexusformat.org/classes/base_classes/>`__.
+
+**Open NeXus Applications Online**
+    Opens online `documentation on the current NeXus application
+    definitions <https://manual.nexusformat.org/classes/applications/>`__.
+
+**Open NeXus Contributed Definitions Online**
+    Opens online `documentation on the current NeXus contributed
+    definitions
+    <https://manual.nexusformat.org/classes/contributed_definitions/>`__.
+
+**Lint NeXus Definitions**
+    Opens a file chooser to select an NXDL file and lints its contents
+    against the NeXus definitions.
+
 **Open NeXpy Help Online**
     Opens this documentation in a browser.
 
@@ -682,10 +702,6 @@ Help Menus
     Opens an online `Jupyter notebook
     <https://colab.research.google.com/github/nexpy/nexusformat/blob/master/src/nexusformat/notebooks/nexusformat.ipynb>`__
     containing a practical tutorial on the ``nexusformat`` package.
-
-**Open NeXus Base Classes Definitions Online**
-    Opens online `documentation on the current NeXus base classes
-    <https://manual.nexusformat.org/classes/base_classes/>`__.
 
 **Open IPython Help Online**
     Opens online `documentation on IPython
