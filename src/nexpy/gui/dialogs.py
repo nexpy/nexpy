@@ -16,7 +16,7 @@ from matplotlib.rcsetup import validate_aspect, validate_float
 from nexusformat.nexus import (NeXusError, NXattr, NXdata, NXentry, NXfield,
                                NXgroup, NXlink, NXroot, NXvirtualfield,
                                nxconsolidate, nxgetconfig, nxload, nxsetconfig)
-from nexusformat.nexus.utils import all_dtypes, map_dtype
+from nexusformat.nexus.utils import all_dtypes, get_definitions, map_dtype
 
 from .pyqt import QtCore, QtWidgets, getOpenFileName, getSaveFileName
 from .utils import (convertHTML, display_message, fix_projection, format_date,
@@ -4377,6 +4377,95 @@ class ViewTableModel(QtCore.QAbstractTableModel):
         self.headerDataChanged.emit(QtCore.Qt.Vertical, 0, min(9, self.rows-1))
 
 
+def lint_nxdl_results(filepath, definitions, log_level):
+    """
+    Lints an NXDL file and logs the results.
+
+    The file is checked for structural errors. If none are found and
+    the file is an application definition, its groups are also checked
+    against the NeXus base classes, if the installed nexusformat
+    package provides that check. Results are written to the
+    'NXValidate' logger, filtered to the requested severity.
+
+    Parameters
+    ----------
+    filepath : str or Path
+        The NXDL file, or the name of a definition in the given
+        definitions directory.
+    definitions : str or Path
+        The NeXus Definitions directory used to resolve base classes
+        and validate against the NXDL schema.
+    log_level : {'info', 'warning', 'error'}
+        The minimum severity of messages to log.
+
+    Returns
+    -------
+    bool
+        True if the file was linted, False if an error prevented it.
+    """
+    try:
+        from nexusformat.nexus.validate import (
+            lint_nxdl, log, log_summary, logger)
+    except ImportError as error:
+        report_error("Linting NXDL", error)
+        return False
+    try:
+        from nexusformat.nexus.validate import check_application
+    except ImportError:
+        check_application = None
+    logger.setLevel({'info': logging.INFO, 'warning': logging.WARNING,
+                     'error': logging.ERROR}[log_level])
+    try:
+        results = lint_nxdl(filepath, definitions=definitions)
+        if (check_application is not None
+                and not any(sev == 'error' for _, _, sev in results)):
+            results += check_application(filepath, definitions=definitions)
+    except (ImportError, NeXusError) as error:
+        report_error("Linting NXDL", error)
+        return False
+    log("\n", level='all')
+    log(f"NXDL file: {filepath}", level='all')
+    log(f"Definitions: {definitions}", level='all')
+    log("\n", level='all')
+    logger.total = {'warning': 0, 'error': 0}
+    if results:
+        for message, location, severity in results:
+            log(f'[{location}] {message}' if location else message,
+                level=severity)
+        log('\nFor help interpreting these errors, consult the NXDL '
+            'reference at https://manual.nexusformat.org/nxdl.html',
+            level='all')
+    else:
+        log(f'No structural errors or base class violations found in '
+            f'"{Path(filepath).name}"', level='all')
+    log_summary()
+    return True
+
+
+def infer_definitions_root(filepath):
+    """
+    Finds the root of the NeXus Definitions tree containing an NXDL
+    file.
+
+    The ancestor directories of the file are searched for one that
+    contains a 'base_classes' subdirectory.
+
+    Parameters
+    ----------
+    filepath : str or Path
+        The NXDL file whose definitions tree is sought.
+
+    Returns
+    -------
+    Path or None
+        The definitions root, or None if it could not be determined.
+    """
+    for parent in Path(filepath).parents:
+        if parent.joinpath('base_classes').is_dir():
+            return parent
+    return None
+
+
 class ValidateDialog(NXPanel):
     """Dialog to view a NeXus field"""
 
@@ -4437,7 +4526,6 @@ class ValidateTab(NXTab):
         self.node = node
         self.lint_checked = False
 
-        from nexusformat.nexus.utils import get_definitions
         self.definitions = get_definitions(nxgetconfig('definitions'))
         self.definitions_box = self.directorybox('NeXus Definitions Directory',
                                                  self.choose_definitions,
@@ -4603,7 +4691,9 @@ class ValidateTab(NXTab):
         self.show_log() to show the results and then sets the Lint Base
         Class button to True and the other action buttons to False.
         """
-        if self.lint(self.node.nxclass):
+        if lint_nxdl_results(self.node.nxclass, self.definitions,
+                             self.log_level):
+            self.show_log()
             self.set_checked('Lint Base Class')
 
     def inspect_application(self):
@@ -4629,69 +4719,12 @@ class ValidateTab(NXTab):
         action buttons to False. The lint is repeated if the log level
         is changed.
         """
-        if self.application is not None and self.lint(self.application):
+        if (self.application is not None and
+                lint_nxdl_results(self.application, self.definitions,
+                                  self.log_level)):
+            self.show_log()
             self.set_checked(None)
             self.lint_checked = True
-
-    def lint(self, filepath):
-        """
-        Lints an NXDL file and logs the results.
-
-        The file is checked for structural errors. If none are found and
-        the file is an application definition, its groups are also
-        checked against the NeXus base classes, if the installed
-        nexusformat package provides that check.
-
-        Parameters
-        ----------
-        filepath : str or Path
-            The NXDL file, or the name of a definition in the current
-            definitions directory.
-
-        Returns
-        -------
-        bool
-            True if the file was linted, False if an error was reported.
-        """
-        try:
-            from nexusformat.nexus.validate import (
-                lint_nxdl, log, log_summary, logger)
-        except ImportError as error:
-            report_error("Linting NXDL", error)
-            return False
-        try:
-            from nexusformat.nexus.validate import check_application
-        except ImportError:
-            check_application = None
-        logger.setLevel({'info': logging.INFO, 'warning': logging.WARNING,
-                         'error': logging.ERROR}[self.log_level])
-        try:
-            results = lint_nxdl(filepath, definitions=self.definitions)
-            if (check_application is not None
-                    and not any(sev == 'error' for _, _, sev in results)):
-                results += check_application(filepath,
-                                             definitions=self.definitions)
-        except (ImportError, NeXusError) as error:
-            report_error("Linting NXDL", error)
-            return False
-        log("\n", level='all')
-        log(f"NXDL file: {filepath}", level='all')
-        log(f"Definitions: {self.definitions}", level='all')
-        log("\n", level='all')
-        logger.total = {'warning': 0, 'error': 0}
-        if results:
-            for message, location, severity in results:
-                log(f'[{location}] {message}' if location else message,
-                    level=severity)
-            log('\nFor help interpreting these errors, consult the NXDL '
-                'reference at https://manual.nexusformat.org/nxdl.html',
-                level='all')
-        else:
-            log(f'No structural errors or base class violations found in '
-                f'"{Path(filepath).name}"', level='all')
-        log_summary()
-        self.show_log()
-        return True
 
     def set_lint_enabled(self):
         """Enables the Inspect and Lint buttons if there is a file."""
@@ -4742,6 +4775,148 @@ class ValidateTab(NXTab):
         """
         Shows the validation log. Called by the validation actions to
         show the results of the validation action.
+        """
+        try:
+            handler = logging.getLogger('NXValidate').handlers[0]
+            text = handler.flush()
+            self.text_box.setText(convertHTML(text.replace('\t', '    ')))
+        except Exception:
+            pass
+        self.setVisible(True)
+        self.raise_()
+        self.activateWindow()
+
+
+class LintDialog(NXPanel):
+    """Dialog to lint NeXus NXDL files"""
+
+    def __init__(self, parent=None):
+        """
+        Initialize the dialog to lint NeXus NXDL files.
+
+        Parameters
+        ----------
+        parent : QWidget, optional
+            The parent window of the dialog, by default None
+        """
+        super().__init__('Lint', title='Lint Panel', apply=False,
+                         reset=False, parent=parent)
+        self.tab_class = LintTab
+
+    def choose_file(self):
+        """
+        Opens a file dialog to choose an NXDL file to lint and activates
+        a tab to lint it.
+
+        The dialog starts in the current NeXus Definitions directory. If
+        the chosen file belongs to a different definitions tree, that
+        tree becomes the current NeXus Definitions directory, so it is
+        also where later invocations start.
+        """
+        definitions = get_definitions(nxgetconfig('definitions'))
+        filepath = getOpenFileName(self, 'Choose NXDL File',
+                                   str(definitions),
+                                   'NXDL Files (*.nxdl.xml)')
+        if filepath:
+            root = infer_definitions_root(filepath)
+            if root is not None and root != definitions.resolve():
+                nxsetconfig(definitions=str(root))
+            self.activate(Path(filepath))
+
+    def activate(self, filepath):
+        """
+        Activate a tab showing the results of linting an NXDL file.
+
+        If the file is already open in a tab, that tab is raised rather
+        than creating a duplicate.
+
+        Parameters
+        ----------
+        filepath : str or Path
+            The NXDL file to be linted
+        """
+        label = str(filepath)
+        if label not in self.tabs:
+            tab = LintTab(label, filepath, parent=self)
+            self.add(label, tab, idx=self.idx(label))
+            self.tabwidget.setTabText(self.tabwidget.indexOf(tab),
+                                      Path(label).name)
+        else:
+            self.tab = label
+        self.setVisible(True)
+        self.raise_()
+        self.activateWindow()
+
+
+class LintTab(NXTab):
+
+    def __init__(self, label, filepath, parent=None):
+        """
+        Initialize a tab to lint a single NXDL file.
+
+        Parameters
+        ----------
+        label : str
+            The title of the tab (the absolute path of the file)
+        filepath : str or Path
+            The NXDL file to be linted
+        parent : QWidget, optional
+            The parent window of the dialog, by default None
+        """
+        super().__init__(label, parent=parent)
+
+        self.filepath = Path(filepath)
+        self.definitions = (infer_definitions_root(self.filepath) or
+                            get_definitions(nxgetconfig('definitions')))
+
+        file_box = self.make_layout('NXDL File:',
+                                    NXLabel(str(self.filepath)),
+                                    align='left')
+        definitions_box = self.make_layout('NeXus Definitions:',
+                                           NXLabel(str(self.definitions)),
+                                           align='left')
+
+        self.text_box = NXTextEdit()
+        self.text_box.setMinimumWidth(800)
+        self.text_box.setMinimumHeight(600)
+        self.text_box.setFocusPolicy(QtCore.Qt.StrongFocus)
+        self.text_box.setReadOnly(True)
+        radio_buttons = self.radiobuttons(('info', 'Info', False),
+                                          ('warning', 'Warning', True),
+                                          ('error', 'Error', False),
+                                          slot=self.select_level)
+        self.set_layout(file_box, definitions_box, self.text_box,
+                        radio_buttons)
+        self.set_title(f"Lint Results for {self.filepath.name}")
+
+        self.lint()
+
+    @property
+    def log_level(self):
+        """The current log level ('info', 'warning', or 'error')"""
+        if self.radiobutton['info'].isChecked():
+            return 'info'
+        elif self.radiobutton['warning'].isChecked():
+            return 'warning'
+        else:
+            return 'error'
+
+    def lint(self):
+        """Lints self.filepath and shows the results."""
+        lint_nxdl_results(self.filepath, self.definitions, self.log_level)
+        self.show_log()
+
+    def select_level(self):
+        """
+        Slot for the level radio buttons. Relints the file at the newly
+        selected severity level.
+        """
+        self.lint()
+
+    def show_log(self):
+        """
+        Shows the lint log. Called by self.lint() to show the results of
+        linting the file.
         """
         try:
             handler = logging.getLogger('NXValidate').handlers[0]
