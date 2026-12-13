@@ -30,7 +30,7 @@ from qtconsole.rich_jupyter_widget import RichJupyterWidget
 from .. import __version__
 from .dialogs import (AttributeDialog, CustomizeDialog, DirectoryDialog,
                       ExportDialog, FieldDialog, GroupDialog, LimitDialog,
-                      LockDialog, LogDialog, ManageBackupsDialog,
+                      LintDialog, LockDialog, LogDialog, ManageBackupsDialog,
                       ManagePluginsDialog, NewDialog, PasteDialog, PlotDialog,
                       PlotScalarDialog, ProjectionDialog, RenameDialog,
                       ScanDialog, SettingsDialog, SignalDialog, UnlockDialog,
@@ -847,6 +847,34 @@ class MainWindow(QtWidgets.QMainWindow):
         self.help_menu = QtWidgets.QMenu("&Help", self)
         self.menu_bar.addMenu(self.help_menu)
 
+        self.nexusManualAct = QtWidgets.QAction(
+            "Open NeXus Manual Online", self,
+            triggered=self._open_nexus_online_manual)
+        self.add_menu_action(self.help_menu, self.nexusManualAct)
+
+        self.nexusHelpAct = QtWidgets.QAction(
+            "Open NeXus Base Class Definitions Online",
+            self,
+            triggered=self._open_nexus_online_help)
+        self.add_menu_action(self.help_menu, self.nexusHelpAct)
+
+        self.nexusApplicationsAct = QtWidgets.QAction(
+            "Open NeXus Applications Online", self,
+            triggered=self._open_nexus_online_applications)
+        self.add_menu_action(self.help_menu, self.nexusApplicationsAct)
+
+        self.nexusContributedAct = QtWidgets.QAction(
+            "Open NeXus Contributed Definitions Online", self,
+            triggered=self._open_nexus_online_contributed)
+        self.add_menu_action(self.help_menu, self.nexusContributedAct)
+
+        self.lintDefinitionsAct = QtWidgets.QAction(
+            "Lint NeXus Definitions", self,
+            triggered=self.lint_definitions)
+        self.add_menu_action(self.help_menu, self.lintDefinitionsAct)
+
+        self.help_menu.addSeparator()
+
         self.nexpyHelpAct = QtWidgets.QAction(
             "Open NeXpy &Help Online", self,
             triggered=self._open_nexpy_online_help)
@@ -856,12 +884,6 @@ class MainWindow(QtWidgets.QMainWindow):
             "Open NeXus API Tutorial Online", self,
             triggered=self._open_nexusformat_online_notebook)
         self.add_menu_action(self.help_menu, self.notebookHelpAct)
-
-        self.nexusHelpAct = QtWidgets.QAction(
-            "Open NeXus Base Class Definitions Online",
-            self,
-            triggered=self._open_nexus_online_help)
-        self.add_menu_action(self.help_menu, self.nexusHelpAct)
 
         self.help_menu.addSeparator()
 
@@ -1699,6 +1721,22 @@ class MainWindow(QtWidgets.QMainWindow):
             self.panels['Validate'].activate(node)
         except NeXusError as error:
             report_error("Validating Data", error)
+
+    def lint_definitions(self):
+        """
+        Lint a NeXus NXDL file selected by the user.
+
+        Opens a file dialog to choose an NXDL file from the current
+        NeXus Definitions tree and displays the lint results in a new
+        tab of the Lint panel. The panel is reused if already open, so
+        multiple files can be linted side by side in separate tabs.
+        """
+        try:
+            if not self.panel_is_running('Lint'):
+                self.panels['Lint'] = LintDialog()
+            self.panels['Lint'].choose_file()
+        except NeXusError as error:
+            report_error("Linting NeXus Definitions", error)
 
     def add_group(self):
         """Add a new NeXus group to the selected node."""
@@ -2606,9 +2644,24 @@ class MainWindow(QtWidgets.QMainWindow):
             "master/src/nexusformat/notebooks/nexusformat.ipynb")
         webbrowser.open(url, new=1, autoraise=True)
 
+    def _open_nexus_online_manual(self):
+        """Open the NeXus manual in a web browser."""
+        url = "https://manual.nexusformat.org"
+        webbrowser.open(url, new=1, autoraise=True)
+
     def _open_nexus_online_help(self):
         """Open the Nexus base classes in a web browser."""
         url = "https://manual.nexusformat.org/classes/base_classes/"
+        webbrowser.open(url, new=1, autoraise=True)
+
+    def _open_nexus_online_applications(self):
+        """Open the NeXus application definitions in a web browser."""
+        url = "https://manual.nexusformat.org/classes/applications/"
+        webbrowser.open(url, new=1, autoraise=True)
+
+    def _open_nexus_online_contributed(self):
+        """Open the NeXus contributed definitions in a web browser."""
+        url = "https://manual.nexusformat.org/classes/contributed_definitions/"
         webbrowser.open(url, new=1, autoraise=True)
 
     def _open_nexpy_release_notes(self):
