@@ -15,6 +15,7 @@ import numpy as np
 from lmfit import Model, Parameters
 from lmfit import __version__ as lmfit_version
 from lmfit.model import CompositeModel
+from lmfit.parameter import check_ast_errors
 from nexusformat.nexus import (NeXusError, NXdata, NXentry, NXfield, NXnote,
                                NXparameters, NXprocess, nxload)
 from scipy.signal import fftconvolve
@@ -258,6 +259,158 @@ def convolve(model, kernel):
     or Lorentzian, that represents the resolution function.
     """
     return ConvolutionModel(model, kernel, convolve_arrays)
+
+
+COMPOSITE_NODES = (ast.Expression, ast.BinOp, ast.Add, ast.Sub, ast.Mult,
+                   ast.Div, ast.Pow, ast.UnaryOp, ast.UAdd, ast.USub,
+                   ast.Call, ast.Name, ast.Subscript, ast.Constant,
+                   ast.Load)
+
+
+def check_composite_model(text, names):
+    """
+    Raise a NeXusError if a composite model expression is not allowed.
+
+    A composite model combines models with the operators ``+``, ``-``,
+    ``*``, ``/`` and ``**``, and the function ``convolve(model,
+    kernel)``. The expression is checked after each model name has been
+    replaced by ``models['<name>']``, so the only permitted elements
+    are subscripts of ``models`` with a known model name, numbers, those
+    operators and calls to ``convolve`` with positional arguments.
+
+    Parameters
+    ----------
+    text : str
+        The composite model expression.
+    names : collection of str
+        The names of the models that may be used in the expression.
+
+    Raises
+    ------
+    NeXusError
+        If the expression has invalid syntax or contains anything other
+        than the permitted elements.
+    """
+    try:
+        tree = ast.parse(text, mode='eval')
+    except SyntaxError as error:
+        raise NeXusError(str(error))
+    for node in ast.walk(tree):
+        if not isinstance(node, COMPOSITE_NODES):
+            raise NeXusError(f"Invalid composite model: {text}")
+        if isinstance(node, ast.Name) and node.id not in ('models',
+                                                          'convolve'):
+            raise NeXusError(f"Invalid name in composite model: {node.id}")
+        if isinstance(node, ast.Call) and (
+                not isinstance(node.func, ast.Name)
+                or node.func.id != 'convolve' or node.keywords):
+            raise NeXusError(f"Invalid call in composite model: {text}")
+        if isinstance(node, ast.Subscript) and not (
+                isinstance(node.value, ast.Name) and node.value.id == 'models'
+                and isinstance(node.slice, ast.Constant)
+                and node.slice.value in names):
+            raise NeXusError(f"Invalid model in composite model: {text}")
+        if isinstance(node, ast.Constant) and not (
+                (isinstance(node.value, str) and node.value in names)
+                or (isinstance(node.value, (int, float))
+                    and not isinstance(node.value, bool))):
+            raise NeXusError(f"Invalid constant in composite model: {text}")
+
+
+PARAMETER_FUNCTIONS = frozenset((
+    'abs', 'arccos', 'arccosh', 'arcsin', 'arcsinh', 'arctan', 'arctan2',
+    'arctanh', 'betalnfnc', 'ceil', 'conjugate', 'cos', 'cosh', 'degrees',
+    'erf', 'erfc', 'exp', 'floor', 'gamfcn', 'imag', 'log', 'log10', 'log2',
+    'log1p', 'loggammafcn', 'max', 'min', 'radians', 'real', 'sign', 'sin',
+    'sinh', 'sqrt', 'square', 'tan', 'tanh', 'wofz'))
+
+PARAMETER_NODES = (ast.Expression, ast.BinOp, ast.Add, ast.Sub, ast.Mult,
+                   ast.Div, ast.FloorDiv, ast.Mod, ast.Pow, ast.UnaryOp,
+                   ast.UAdd, ast.USub, ast.Call, ast.Name, ast.Constant,
+                   ast.Load)
+
+
+def check_parameter_expression(expr):
+    """
+    Raise a NeXusError if a parameter expression is not allowed.
+
+    A parameter expression combines parameter names and numbers with
+    arithmetic operators and calls to the mathematical functions in
+    ``PARAMETER_FUNCTIONS``. Attribute access, subscripts, keyword
+    arguments and calls to any other function, such as ``open``, are
+    rejected before the expression is passed to LMFIT.
+
+    Parameters
+    ----------
+    expr : str
+        The parameter expression.
+
+    Raises
+    ------
+    NeXusError
+        If the expression has invalid syntax or contains anything other
+        than the permitted elements.
+    """
+    try:
+        tree = ast.parse(expr, mode='eval')
+    except SyntaxError as error:
+        raise NeXusError(str(error))
+    for node in ast.walk(tree):
+        if not isinstance(node, PARAMETER_NODES):
+            raise NeXusError(f"Invalid expression: {expr}")
+        if isinstance(node, ast.Call) and (
+                not isinstance(node.func, ast.Name)
+                or node.func.id not in PARAMETER_FUNCTIONS or node.keywords):
+            raise NeXusError(f"Invalid function call in expression: {expr}")
+        if isinstance(node, ast.Constant) and not (
+                isinstance(node.value, (int, float, complex))
+                and not isinstance(node.value, bool)):
+            raise NeXusError(f"Invalid constant in expression: {expr}")
+
+
+def set_parameter_expression(parameter, expr):
+    """
+    Set the expression of a parameter, if it can be evaluated.
+
+    The expression is evaluated using the other parameters that share
+    the namespace of the parameter. If the evaluation fails or does not
+    give a real number, the expression, value and ``vary`` setting of
+    the parameter are restored to their previous values, so that an
+    invalid expression never remains on the parameter. The expression
+    is first checked with ``check_parameter_expression``.
+
+    Parameters
+    ----------
+    parameter : lmfit.Parameter
+        The parameter whose expression is to be set.
+    expr : str
+        The expression. An empty string or None removes the expression.
+
+    Returns
+    -------
+    float or None
+        The value of the evaluated expression, or None if the
+        expression has been removed.
+
+    Raises
+    ------
+    NeXusError
+        If the expression is not allowed or cannot be evaluated to a
+        real number.
+    """
+    if expr:
+        check_parameter_expression(expr)
+    saved = (parameter.expr, parameter.value, parameter.vary)
+    try:
+        parameter.expr = expr or None
+        if not expr:
+            return None
+        value = parameter._expr_eval(expr)
+        check_ast_errors(parameter._expr_eval)
+        return float(value)
+    except Exception as error:
+        parameter.expr, parameter.value, parameter.vary = saved
+        raise NeXusError(str(error))
 
 
 def get_kernel_names(text):
@@ -932,9 +1085,19 @@ class FitTab(NXTab):
         ----------
         group : NXprocess
             The NeXus NXprocess group containing the fit.
+
+        Any stored parameter expression that is not allowed is ignored,
+        so that the parameter keeps its saved value, and the names of
+        the affected parameters are displayed after the fit is loaded.
+
+        Raises
+        ------
+        NeXusError
+            If the stored composite model is not allowed.
         """
         self.model = None
         self.models = []
+        rejected = []
         if 'fit' in group.entries or 'model' in group.entries:
             for name in group.entries:
                 if ('parameters' in group[name] and
@@ -969,8 +1132,14 @@ class FitTab(NXTab):
                                 parameter.vary = (
                                     saved_parameters[p].attrs['vary'])
                             if 'expr' in saved_parameters[p].attrs:
-                                parameter.expr = (
-                                    saved_parameters[p].attrs['expr'])
+                                try:
+                                    check_parameter_expression(
+                                        saved_parameters[p].attrs['expr'])
+                                    parameter.expr = (
+                                        saved_parameters[p].attrs['expr'])
+                                except NeXusError:
+                                    parameter.expr = None
+                                    rejected.append(mp)
                             else:
                                 parameter.expr = None
                             if 'error' in saved_parameters[p].attrs:
@@ -1009,6 +1178,11 @@ class FitTab(NXTab):
             self.write_parameters()
             self.copy_parameters_button.setVisible(True)
             self.save_fit_button.setVisible(False)
+            if rejected:
+                display_message(
+                    "Invalid parameter expressions removed",
+                    "The expressions of the following parameters are not "
+                    "allowed and have been ignored: " + ', '.join(rejected))
 
     def convert_parameter_name(self, parameter, saved_parameters):
         """
@@ -1363,14 +1537,16 @@ class FitTab(NXTab):
         Evaluates a composite model.
 
         This method takes a composite model as a string and evaluates
-        it. The string is a valid Python expression and can contain
-        any valid Python syntax, including the function
+        it. The string combines model names with the operators ``+``,
+        ``-``, ``*``, ``/`` and ``**``, and can contain the function
         ``convolve(model, kernel)``, which convolves a model with
-        another model. The method first replaces all model
-        names in the string with their corresponding model objects,
-        and then evaluates the string using the built-in eval() function.
-        If the string is invalid Python syntax, the method raises a
-        NeXusError with the error message from the eval() function.
+        another model. The method first replaces all model names in the
+        string with their corresponding model objects, validates the
+        result with ``check_composite_model``, and then evaluates it
+        without access to any built-in functions. Because the string
+        may be read from a NeXus file, anything other than the permitted
+        elements is rejected. If the string is invalid, the method
+        raises a NeXusError.
 
         Parameters
         ----------
@@ -1389,10 +1565,17 @@ class FitTab(NXTab):
         """
         models = {m['name']: m['model'] for m in self.models}
         text = composite_text
-        for m in models:
-            text = text.replace(m, f"models['{m}']")
+        if models:
+            pattern = '|'.join(re.escape(m) for m in
+                               sorted(models, key=len, reverse=True))
+            text = re.sub(rf"(?<![\w'])({pattern})(?![\w'])",
+                          lambda match: f"models['{match.group(1)}']", text)
         try:
-            return eval(text)
+            check_composite_model(text, models)
+            return eval(text, {'__builtins__': {}, 'models': models,
+                               'convolve': convolve})
+        except NeXusError:
+            raise
         except Exception as error:
             raise NeXusError(str(error))
 
@@ -2231,17 +2414,18 @@ class ExpressionDialog(NXDialog):
 
         This method is called when the user clicks the 'OK' button.
         It updates the parameter expression and evaluates the expression
-        if it is not empty. If the expression is invalid Python syntax,
-        it raises a NeXusError with the error message from the eval()
-        function. The method calls the read_parameters() method of the
-        parent to update the GUI and calls the accept() method of the
-        parent to close the dialog.
+        if it is not empty. If the expression cannot be evaluated to a
+        real number, the parameter keeps its previous expression and
+        value, and the error is reported. Otherwise, the method calls
+        the read_parameters() method of the parent to update the GUI
+        and calls the accept() method of the parent to close the
+        dialog.
         """
         try:
             p = self.parent.parameters[self.parameter.name]
-            p.expr = self.expression.text()
+            value = set_parameter_expression(p, self.expression.text())
             if p.expr:
-                p.value = p._expr_eval(p.expr)
+                p.value = value
                 p.box['value'].setText(format_float(p.value))
                 p.box['fixed'].setChecked(True)
                 p.box['fixed'].setEnabled(False)
